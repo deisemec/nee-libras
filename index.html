@@ -303,7 +303,7 @@
       <div onclick="aplicarFiltroRapidoSurdez('COM_TILS')" class="glass-card rounded-2xl p-3.5 border-t-4 border-t-emerald-600 cursor-pointer hover:shadow-md transition flex flex-col justify-between">
         <span class="text-[10px] font-bold uppercase tracking-tight text-slate-500 dark:text-slate-400 whitespace-nowrap">Atendidos por TILS</span>
         <div id="kpiComTils" class="text-2xl font-extrabold text-emerald-700 dark:text-emerald-400 my-1">--</div>
-        <span id="kpiQtdInterpretes" class="text-[10.5px] text-emerald-700 dark:text-emerald-400 font-semibold leading-tight">-- TILS ativos</span>
+        <span id="kpiQtdInterpretes" class="text-[10px] text-emerald-700 dark:text-emerald-400 font-semibold leading-tight">-- TILS ativos</span>
       </div>
 
       <div onclick="aplicarFiltroRapidoSurdez('SEM_TILS')" class="glass-card rounded-2xl p-3.5 border-t-4 border-t-rose-600 bg-rose-50/40 dark:bg-rose-950/30 cursor-pointer hover:shadow-md transition flex flex-col justify-between">
@@ -403,43 +403,47 @@
   </div>
 
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxFAfR_9LTkDTRaDV-HNe359xLMS3OErca-8gb7NMfkTIHRNjGAu-IWtNdyVc7Di2dvOA/exec";
+    var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxFAfR_9LTkDTRaDV-HNe359xLMS3OErca-8gb7NMfkTIHRNjGAu-IWtNdyVc7Di2dvOA/exec";
 
-    let unidadesConsolidadasNEE = [];
-    let unidadesFiltradasAtuaisNEE = [];
-    let ordenacaoNEE = { campo: "unicos", direcao: "desc" };
+    var unidadesConsolidadasNEE = [];
+    var unidadesFiltradasAtuaisNEE = [];
+    var ordenacaoNEE = { campo: "unicos", direcao: "desc" };
 
-    let registrosSurdezFormatados = [];
-    let registrosFiltradosAtuaisSurdez = [];
-    let resumoEscolasTils = [];
-    let mostrarTodasEscolasTils = false;
-    let tentativaSemCacheFeita = false;
+    var registrosSurdezFormatados = [];
+    var registrosFiltradosAtuaisSurdez = [];
+    var resumoEscolasTils = [];
+    var mostrarTodasEscolasTils = false;
+    var tentativaSemCacheFeita = false;
 
     function aplicarTemaInicial() {
-      const salvo = localStorage.getItem("dei_nee_libras_theme");
-      if (salvo === "dark") {
-        document.documentElement.classList.add("dark");
-        document.getElementById("iconeTema").textContent = "☀️";
-        document.getElementById("textoTema").textContent = "Modo Claro";
-      }
+      try {
+        var salvo = localStorage.getItem("dei_nee_libras_theme");
+        if (salvo === "dark") {
+          document.documentElement.classList.add("dark");
+          document.getElementById("iconeTema").textContent = "☀️";
+          document.getElementById("textoTema").textContent = "Modo Claro";
+        }
+      } catch (e) {}
     }
 
     function alternarTema() {
-      const html = document.documentElement;
-      const ficouEscuro = html.classList.toggle("dark");
-      localStorage.setItem("dei_nee_libras_theme", ficouEscuro ? "dark" : "light");
+      var html = document.documentElement;
+      var ficouEscuro = html.classList.toggle("dark");
+      try {
+        localStorage.setItem("dei_nee_libras_theme", ficouEscuro ? "dark" : "light");
+      } catch (e) {}
       document.getElementById("iconeTema").textContent = ficouEscuro ? "☀️" : "🌙";
       document.getElementById("textoTema").textContent = ficouEscuro ? "Modo Claro" : "Modo Escuro";
     }
 
     function alternarAba(aba) {
-      const secaoNEE = document.getElementById("secaoNEE");
-      const secaoSurdez = document.getElementById("secaoSurdez");
-      const btnNEE = document.getElementById("tabBtnNEE");
-      const btnSurdez = document.getElementById("tabBtnSurdez");
-      const badgeLeiTils = document.getElementById("badgeLeiTils");
+      var secaoNEE = document.getElementById("secaoNEE");
+      var secaoSurdez = document.getElementById("secaoSurdez");
+      var btnNEE = document.getElementById("tabBtnNEE");
+      var btnSurdez = document.getElementById("tabBtnSurdez");
+      var badgeLeiTils = document.getElementById("badgeLeiTils");
 
-      const classeInativa = "px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold cursor-pointer whitespace-nowrap transition";
+      var classeInativa = "px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold cursor-pointer whitespace-nowrap transition";
 
       if (aba === "NEE") {
         secaoNEE.classList.remove("hidden");
@@ -457,9 +461,9 @@
     }
 
     function setEstadoCarregamento(carregando, mensagem) {
-      const icone = document.getElementById("iconeRefresh");
-      const statusTopo = document.getElementById("statusAtualizacaoTopo");
-      const badge = document.getElementById("badgeAtualizacao");
+      var icone = document.getElementById("iconeRefresh");
+      var statusTopo = document.getElementById("statusAtualizacaoTopo");
+      var badge = document.getElementById("badgeAtualizacao");
 
       if (carregando) {
         icone.classList.add("animate-spin");
@@ -493,59 +497,50 @@
         .replace(/"/g, """);
     }
 
-    async function carregarDados(forcar) {
-      const alertaErro = document.getElementById("alertaErro");
+    function carregarDados(forcar) {
+      var alertaErro = document.getElementById("alertaErro");
       alertaErro.classList.add("hidden");
       setEstadoCarregamento(true);
 
-      const controller = new AbortController();
-      const timeoutId = setTimeout(function() { controller.abort(); }, 25000);
+      var url = forcar
+        ? SCRIPT_URL + "?nocache=1&t=" + Date.now()
+        : SCRIPT_URL + "?t=" + Date.now();
 
-      try {
-        const url = forcar
-          ? SCRIPT_URL + "?nocache=1&t=" + Date.now()
-          : SCRIPT_URL + "?t=" + Date.now();
+      fetch(url, { method: "GET", redirect: "follow" })
+        .then(function(resposta) {
+          if (!resposta.ok) {
+            throw new Error("Erro HTTP " + resposta.status + " ao aceder ao Web App.");
+          }
+          return resposta.json();
+        })
+        .then(function(json) {
+          if (json && json.status === "error") {
+            throw new Error(json.message || "Erro devolvido pelo Google Apps Script.");
+          }
 
-        const resposta = await fetch(url, {
-          method: "GET",
-          redirect: "follow",
-          signal: controller.signal
+          var raiz = json.dados || json.data || json;
+
+          if (!forcar && !tentativaSemCacheFeita && raiz && raiz.nee && raiz.nee.totalUnicos === 0) {
+            tentativaSemCacheFeita = true;
+            carregarDados(true);
+            return;
+          }
+
+          processarRetornoScript(raiz);
+
+          var carimbo = raiz.atualizadoEm
+            ? "Atualizado em " + raiz.atualizadoEm
+            : "Sincronizado às " + new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+
+          setEstadoCarregamento(false, carimbo);
+        })
+        .catch(function(erro) {
+          console.error("Erro ao carregar dados:", erro);
+          setEstadoCarregamento(false, "Falha na sincronização");
+          alertaErro.classList.remove("hidden");
+          document.getElementById("mensagemErro").textContent =
+            "Detalhe técnico: " + (erro && erro.message ? erro.message : String(erro));
         });
-        clearTimeout(timeoutId);
-
-        if (!resposta.ok) {
-          throw new Error("Erro HTTP " + resposta.status + " ao aceder ao Web App.");
-        }
-
-        const json = await resposta.json();
-        if (json && json.status === "error") {
-          throw new Error(json.message || "Erro devolvido pelo Google Apps Script.");
-        }
-
-        const raiz = json.dados || json.data || json;
-
-        if (!forcar && !tentativaSemCacheFeita && raiz && raiz.nee && raiz.nee.totalUnicos === 0) {
-          tentativaSemCacheFeita = true;
-          return carregarDados(true);
-        }
-
-        processarRetornoScript(raiz);
-
-        const carimbo = raiz.atualizadoEm
-          ? "Atualizado em " + raiz.atualizadoEm
-          : "Sincronizado às " + new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
-
-        setEstadoCarregamento(false, carimbo);
-      } catch (erro) {
-        clearTimeout(timeoutId);
-        console.error("Erro ao carregar dados:", erro);
-        setEstadoCarregamento(false, "Falha na sincronização");
-        alertaErro.classList.remove("hidden");
-        const detalhe = erro.name === "AbortError"
-          ? "Tempo limite de 25s esgotado ao aguardar resposta do Google Apps Script. Clique em Atualizar Bases para tentar novamente."
-          : "Detalhe técnico: " + erro.message;
-        document.getElementById("mensagemErro").textContent = detalhe;
-      }
     }
 
     function processarRetornoScript(raiz) {
@@ -559,11 +554,11 @@
     }
 
     function renderizarPainelNEEConsolidado(nee) {
-      const total = nee.totalUnicos || 0;
-      const totalEM = nee.totalEM || 0;
-      const totalCMEI = nee.totalCMEI || 0;
-      const totalMultiplas = nee.totalMultiplas || 0;
-      const totalUnidades = nee.totalUnidades || 0;
+      var total = nee.totalUnicos || 0;
+      var totalEM = nee.totalEM || 0;
+      var totalCMEI = nee.totalCMEI || 0;
+      var totalMultiplas = nee.totalMultiplas || 0;
+      var totalUnidades = nee.totalUnidades || 0;
 
       document.getElementById("kpiTotalUnicos").textContent = total.toLocaleString("pt-BR");
       document.getElementById("kpiTotalEM").textContent = totalEM.toLocaleString("pt-BR");
@@ -575,21 +570,21 @@
       document.getElementById("kpiPctCMEI").textContent = formatarPct(totalCMEI, total) + " da rede municipal";
       document.getElementById("kpiPctMultiplas").textContent = formatarPct(totalMultiplas, total) + " com 2+ registros";
 
-      const qtdEMs = (nee.unidades || []).filter(function(u) { return (u.tipo || "") !== "CMEI"; }).length;
-      const qtdCMEIs = (nee.unidades || []).filter(function(u) { return (u.tipo || "") === "CMEI"; }).length;
+      var qtdEMs = (nee.unidades || []).filter(function(u) { return (u.tipo || "") !== "CMEI"; }).length;
+      var qtdCMEIs = (nee.unidades || []).filter(function(u) { return (u.tipo || "") === "CMEI"; }).length;
       document.getElementById("kpiDetalheUnidades").textContent = qtdEMs + " EMs e " + qtdCMEIs + " CMEIs";
 
-      const condicoes = nee.rankingCondicoes || [];
-      const maxCond = condicoes.length ? condicoes[0].qtd : 1;
-      const listaCondEl = document.getElementById("listaCondicoes");
+      var condicoes = nee.rankingCondicoes || [];
+      var maxCond = condicoes.length ? condicoes[0].qtd : 1;
+      var listaCondEl = document.getElementById("listaCondicoes");
 
       if (!condicoes.length) {
         listaCondEl.innerHTML = '<p class="text-xs text-slate-400">Nenhuma condição registada.</p>';
       } else {
         listaCondEl.innerHTML = condicoes.map(function(c) {
-          const largura = Math.max(3, Math.round((c.qtd / maxCond) * 100));
-          const pct = formatarPct(c.qtd, total);
-          const nomeSeguro = c.nome.replace(/'/g, "\\'");
+          var largura = Math.max(3, Math.round((c.qtd / maxCond) * 100));
+          var pct = formatarPct(c.qtd, total);
+          var nomeSeguro = c.nome.replace(/'/g, "\\'");
           return '<div onclick="filtrarPorTextoCondicao(\'' + nomeSeguro + '\')" title="Clique para filtrar escolas com ' + escaparHTML(c.nome) + '" class="cursor-pointer group">' +
             '<div class="flex justify-between text-xs font-semibold mb-1">' +
             '<span class="text-slate-700 dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 truncate pr-2 transition">' + escaparHTML(c.nome) + '</span>' +
@@ -601,13 +596,13 @@
         }).join("");
       }
 
-      const turnos = Object.entries(nee.porTurno || {}).filter(function(item) { return item[1] > 0; }).sort(function(a, b) { return b[1] - a[1]; });
+      var turnos = Object.entries(nee.porTurno || {}).filter(function(item) { return item[1] > 0; }).sort(function(a, b) { return b[1] - a[1]; });
       document.getElementById("listaTurnos").innerHTML = turnos.map(function(item) {
-        const nome = item[0];
-        const qtd = item[1];
-        const pct = formatarPct(qtd, total);
-        const norm = normalizarTexto(nome);
-        let filtroVal = "TODOS";
+        var nome = item[0];
+        var qtd = item[1];
+        var pct = formatarPct(qtd, total);
+        var norm = normalizarTexto(nome);
+        var filtroVal = "TODOS";
         if (norm.indexOf("MANHA") !== -1) filtroVal = "MANHA";
         else if (norm.indexOf("TARDE") !== -1) filtroVal = "TARDE";
         else if (norm.indexOf("INTEGRAL") !== -1) filtroVal = "INTEGRAL";
@@ -619,11 +614,11 @@
           '</div>';
       }).join("");
 
-      const etapas = Object.entries(nee.porEtapa || {}).filter(function(item) { return item[1] > 0; });
+      var etapas = Object.entries(nee.porEtapa || {}).filter(function(item) { return item[1] > 0; });
       document.getElementById("listaEtapas").innerHTML = etapas.map(function(item) {
-        const nome = item[0];
-        const qtd = item[1];
-        const pct = formatarPct(qtd, total);
+        var nome = item[0];
+        var qtd = item[1];
+        var pct = formatarPct(qtd, total);
         return '<div class="flex items-center justify-between text-xs bg-slate-50 dark:bg-slate-800/80 px-3 py-2 rounded-lg">' +
           '<span class="font-semibold text-slate-700 dark:text-slate-200">' + escaparHTML(nome) + '</span>' +
           '<span class="font-extrabold text-slate-900 dark:text-white">' + qtd.toLocaleString("pt-BR") + ' <span class="text-slate-400 font-medium">(' + pct + ')</span></span>' +
@@ -686,9 +681,9 @@
     }
 
     function atualizarIndicadoresOrdenacaoNEE() {
-      const campos = ["escola", "unicos", "manha", "tarde", "integral", "multiplas", "tea", "di", "tdah"];
+      var campos = ["escola", "unicos", "manha", "tarde", "integral", "multiplas", "tea", "di", "tdah"];
       campos.forEach(function(c) {
-        const el = document.getElementById("sort_" + c);
+        var el = document.getElementById("sort_" + c);
         if (!el) return;
         if (ordenacaoNEE.campo === c) {
           el.textContent = ordenacaoNEE.direcao === "asc" ? "↑" : "↓";
@@ -701,15 +696,15 @@
     }
 
     function renderizarTabelaNEE() {
-      const busca = normalizarTexto(document.getElementById("filtroEscolaNEE").value);
-      const tipo = document.getElementById("filtroTipoNEE").value;
-      const turno = document.getElementById("filtroTurnoNEE").value;
-      const condicao = document.getElementById("filtroCondicaoNEE").value;
+      var busca = normalizarTexto(document.getElementById("filtroEscolaNEE").value);
+      var tipo = document.getElementById("filtroTipoNEE").value;
+      var turno = document.getElementById("filtroTurnoNEE").value;
+      var condicao = document.getElementById("filtroCondicaoNEE").value;
 
-      const temFiltroAtivo = busca !== "" || tipo !== "TODOS" || turno !== "TODOS" || condicao !== "TODAS";
+      var temFiltroAtivo = busca !== "" || tipo !== "TODOS" || turno !== "TODOS" || condicao !== "TODAS";
       document.getElementById("btnLimparFiltrosNEE").classList.toggle("hidden", !temFiltroAtivo);
 
-      const filtradas = unidadesConsolidadasNEE.filter(function(u) {
+      var filtradas = unidadesConsolidadasNEE.filter(function(u) {
         if (busca && normalizarTexto(u.escola).indexOf(busca) === -1 && normalizarTexto(u.detalheCondicoes).indexOf(busca) === -1) return false;
         if (tipo !== "TODOS" && u.tipo !== tipo) return false;
         if (turno === "MANHA" && u.manha === 0) return false;
@@ -727,7 +722,7 @@
       });
 
       filtradas.sort(function(a, b) {
-        const mult = ordenacaoNEE.direcao === "asc" ? 1 : -1;
+        var mult = ordenacaoNEE.direcao === "asc" ? 1 : -1;
         if (ordenacaoNEE.campo === "escola") {
           return a.escola.localeCompare(b.escola, "pt-BR") * mult;
         }
@@ -737,7 +732,7 @@
       unidadesFiltradasAtuaisNEE = filtradas;
       atualizarIndicadoresOrdenacaoNEE();
 
-      const totais = filtradas.reduce(function(acc, u) {
+      var totais = filtradas.reduce(function(acc, u) {
         acc.unicos += u.unicos;
         acc.manha += u.manha;
         acc.tarde += u.tarde;
@@ -752,8 +747,8 @@
       document.getElementById("contadorEscolasNEE").textContent =
         "A exibir " + filtradas.length + " de " + unidadesConsolidadasNEE.length + " unidades • " + totais.unicos.toLocaleString("pt-BR") + " estudantes únicos NEE";
 
-      const tbody = document.getElementById("corpoTabelaNEE");
-      const tfoot = document.getElementById("rodapeTabelaNEE");
+      var tbody = document.getElementById("corpoTabelaNEE");
+      var tfoot = document.getElementById("rodapeTabelaNEE");
 
       if (filtradas.length === 0) {
         tbody.innerHTML = '<tr><td colspan="11" class="py-8 text-center text-slate-400">Nenhuma unidade encontrada para os filtros selecionados.</td></tr>';
@@ -762,13 +757,13 @@
       }
 
       tbody.innerHTML = filtradas.map(function(u) {
-        const badges = u.detalheCondicoes
+        var badges = u.detalheCondicoes
           ? u.detalheCondicoes.split(" | ").map(function(item) {
               return '<span class="inline-block px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px] font-medium mr-1 mb-1">' + escaparHTML(item) + '</span>';
             }).join("")
           : '<span class="text-slate-400">—</span>';
 
-        const corTipo = u.tipo === "CMEI"
+        var corTipo = u.tipo === "CMEI"
           ? "bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300"
           : "bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300";
 
@@ -803,11 +798,11 @@
     }
 
     function obterDescricaoFiltrosNEE() {
-      const partes = [];
-      const busca = document.getElementById("filtroEscolaNEE").value.trim();
-      const tipoEl = document.getElementById("filtroTipoNEE");
-      const turnoEl = document.getElementById("filtroTurnoNEE");
-      const condicaoEl = document.getElementById("filtroCondicaoNEE");
+      var partes = [];
+      var busca = document.getElementById("filtroEscolaNEE").value.trim();
+      var tipoEl = document.getElementById("filtroTipoNEE");
+      var turnoEl = document.getElementById("filtroTurnoNEE");
+      var condicaoEl = document.getElementById("filtroCondicaoNEE");
 
       if (busca) partes.push('Busca: "' + busca + '"');
       if (tipoEl.value !== "TODOS") partes.push("Unidade: " + tipoEl.options[tipoEl.selectedIndex].text);
@@ -825,7 +820,7 @@
         return;
       }
 
-      const totais = unidadesFiltradasAtuaisNEE.reduce(function(acc, u) {
+      var totais = unidadesFiltradasAtuaisNEE.reduce(function(acc, u) {
         acc.unicos += u.unicos;
         acc.manha += u.manha;
         acc.tarde += u.tarde;
@@ -837,13 +832,13 @@
         return acc;
       }, { unicos: 0, manha: 0, tarde: 0, integral: 0, multiplas: 0, tea: 0, di: 0, tdah: 0 });
 
-      const janelaPrint = window.open("", "_blank", "width=1120,height=780");
+      var janelaPrint = window.open("", "_blank", "width=1120,height=780");
       if (!janelaPrint) {
         window.print();
         return;
       }
 
-      const doc = janelaPrint.document;
+      var doc = janelaPrint.document;
       doc.open();
       doc.write("<!DOCTYPE html><html lang='pt-BR'><head><meta charset='UTF-8'><title>Relatório NEE — DEI SEMEC</title>");
       doc.write("<style>@page{size:A4 landscape;margin:12mm}*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;color:#0F172A;font-size:11px}.topo{display:flex;justify-content:space-between;border-bottom:2px solid #091536;padding-bottom:10px;margin-bottom:10px}.orgao{font-size:10px;font-weight:700;text-transform:uppercase;color:#1D4ED8}.titulo{font-size:17px;font-weight:800;color:#091536;margin:3px 0}.subtitulo{font-size:11px;color:#475569}.meta{text-align:right;font-size:10px;color:#475569;line-height:1.5}.filtro-box{background:#F1F5F9;border:1px solid #CBD5E1;border-radius:6px;padding:7px 10px;margin-bottom:10px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #CBD5E1;padding:5px 6px}thead th{background:#091536;color:#FFF;font-size:10px;text-transform:uppercase;-webkit-print-color-adjust:exact;print-color-adjust:exact}tbody tr:nth-child(even){background:#F8FAFC}tfoot td{background:#E2E8F0;font-weight:800;border-top:2px solid #091536;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style>");
@@ -868,13 +863,13 @@
     }
 
     function renderizarPainelSurdezConsolidado(surdez) {
-      const total = surdez.totalEstudantes || 0;
-      const comTils = surdez.comTils || 0;
-      const semTils = surdez.semTils || 0;
-      const necessidadeTils = comTils + semTils;
-      const naoPrecisa = surdez.naoPrecisaTils || 0;
-      const usaLibras = surdez.usaLibrasSim || 0;
-      const bilingue = surdez.bilingueSim || 0;
+      var total = surdez.totalEstudantes || 0;
+      var comTils = surdez.comTils || 0;
+      var semTils = surdez.semTils || 0;
+      var necessidadeTils = comTils + semTils;
+      var naoPrecisa = surdez.naoPrecisaTils || 0;
+      var usaLibras = surdez.usaLibrasSim || 0;
+      var bilingue = surdez.bilingueSim || 0;
 
       document.getElementById("kpiSurdezTotal").textContent = total.toLocaleString("pt-BR");
       document.getElementById("kpiSurdezEscolas").textContent = "Em " + (surdez.totalUnidades || 0) + " unidades";
@@ -898,9 +893,9 @@
       document.getElementById("kpiPctBilingue").textContent = formatarPct(bilingue, total) + " • Participação ativa";
 
       registrosSurdezFormatados = (surdez.registros || []).map(function(r) {
-        const tilsNorm = normalizarTexto(r.temInterprete);
-        const bilNorm = normalizarTexto(r.projetoBilingue);
-        const libNorm = normalizarTexto(r.utilizaLibras);
+        var tilsNorm = normalizarTexto(r.temInterprete);
+        var bilNorm = normalizarTexto(r.projetoBilingue);
+        var libNorm = normalizarTexto(r.utilizaLibras);
 
         return {
           escola: r.unidade || "",
@@ -925,14 +920,14 @@
     }
 
     function construirResumoEscolasTils() {
-      const mapa = new Map();
+      var mapa = new Map();
 
       registrosSurdezFormatados.forEach(function(r) {
-        const key = normalizarTexto(r.escola);
+        var key = normalizarTexto(r.escola);
         if (!mapa.has(key)) {
           mapa.set(key, { escola: r.escola, total: 0, comTils: 0, semTils: 0, naoPrecisa: 0, interpretes: new Set() });
         }
-        const item = mapa.get(key);
+        var item = mapa.get(key);
         item.total++;
         if (r.temTils) item.comTils++;
         else if (r.semTils) item.semTils++;
@@ -956,8 +951,8 @@
     }
 
     function renderizarGridPrioridadeTils() {
-      const grid = document.getElementById("gridPrioridadeTils");
-      const lista = mostrarTodasEscolasTils
+      var grid = document.getElementById("gridPrioridadeTils");
+      var lista = mostrarTodasEscolasTils
         ? resumoEscolasTils
         : resumoEscolasTils.filter(function(e) { return e.semTils > 0; });
 
@@ -967,16 +962,16 @@
       }
 
       grid.innerHTML = lista.map(function(e) {
-        const temDeficit = e.semTils > 0;
-        const escolaSegura = e.escola.replace(/'/g, "\\'");
-        const statusFiltro = temDeficit ? "SEM_TILS" : "TODOS";
-        const classeCard = temDeficit
+        var temDeficit = e.semTils > 0;
+        var escolaSegura = e.escola.replace(/'/g, "\\'");
+        var statusFiltro = temDeficit ? "SEM_TILS" : "TODOS";
+        var classeCard = temDeficit
           ? "border-rose-200 dark:border-rose-900/70 bg-rose-50/40 dark:bg-rose-950/25"
           : "border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/50";
-        const badgeHtml = temDeficit
+        var badgeHtml = temDeficit
           ? '<span class="px-2 py-0.5 rounded-md bg-rose-600 text-white text-[10px] font-extrabold shrink-0">' + e.semTils + ' SEM TILS</span>'
           : '<span class="px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-[10px] font-extrabold shrink-0">COBERTO</span>';
-        const rodapeHtml = e.interpretesLista.length > 0
+        var rodapeHtml = e.interpretesLista.length > 0
           ? '<div class="mt-1.5 text-[11px] text-indigo-700 dark:text-indigo-300 font-medium truncate">🤟 TILS: ' + escaparHTML(e.interpretesLista.join(", ")) + '</div>'
           : '<div class="mt-1.5 text-[11px] text-rose-700 dark:text-rose-400 font-medium">Sem intérprete vinculado</div>';
 
@@ -1007,15 +1002,15 @@
     }
 
     function renderizarTabelaSurdez() {
-      const busca = normalizarTexto(document.getElementById("filtroBuscaSurdez").value);
-      const status = document.getElementById("filtroStatusTils").value;
+      var busca = normalizarTexto(document.getElementById("filtroBuscaSurdez").value);
+      var status = document.getElementById("filtroStatusTils").value;
 
-      const temFiltroAtivo = busca !== "" || status !== "TODOS";
+      var temFiltroAtivo = busca !== "" || status !== "TODOS";
       document.getElementById("btnLimparFiltrosSurdez").classList.toggle("hidden", !temFiltroAtivo);
 
-      const filtrados = registrosSurdezFormatados.filter(function(r) {
+      var filtrados = registrosSurdezFormatados.filter(function(r) {
         if (busca) {
-          const alvo = normalizarTexto(r.escola + " " + r.aluno + " " + r.condicao + " " + r.interprete + " " + r.obs);
+          var alvo = normalizarTexto(r.escola + " " + r.aluno + " " + r.condicao + " " + r.interprete + " " + r.obs);
           if (alvo.indexOf(busca) === -1) return false;
         }
         if (status === "NECESSIDADE_TILS" && !(r.temTils || r.semTils)) return false;
@@ -1032,14 +1027,14 @@
       document.getElementById("contadorSurdez").textContent =
         "A exibir " + filtrados.length + " de " + registrosSurdezFormatados.length + " estudantes monitorados";
 
-      const tbody = document.getElementById("corpoTabelaSurdez");
+      var tbody = document.getElementById("corpoTabelaSurdez");
       if (filtrados.length === 0) {
         tbody.innerHTML = '<tr><td colspan="8" class="py-8 text-center text-slate-400">Nenhum registo encontrado para os filtros atuais.</td></tr>';
         return;
       }
 
       tbody.innerHTML = filtrados.map(function(r) {
-        let badgeTils = '<span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold text-[11px]">' + escaparHTML(r.temInterpreteRaw) + '</span>';
+        var badgeTils = '<span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold text-[11px]">' + escaparHTML(r.temInterpreteRaw) + '</span>';
         if (r.temTils) {
           badgeTils = '<span class="px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 font-extrabold text-[11px]">✓ SIM</span>';
         } else if (r.semTils) {
@@ -1048,8 +1043,8 @@
           badgeTils = '<span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-semibold text-[11px]">NÃO PRECISA</span>';
         }
 
-        const classeLibras = r.usaLibras ? "text-blue-700 dark:text-blue-400" : "text-slate-500 dark:text-slate-400";
-        const interpHtml = r.interprete ? escaparHTML(r.interprete) : '<span class="text-slate-400 font-normal">—</span>';
+        var classeLibras = r.usaLibras ? "text-blue-700 dark:text-blue-400" : "text-slate-500 dark:text-slate-400";
+        var interpHtml = r.interprete ? escaparHTML(r.interprete) : '<span class="text-slate-400 font-normal">—</span>';
 
         return '<tr class="hover:bg-indigo-50/40 dark:hover:bg-slate-800/70 transition">' +
           '<td class="py-2.5 px-3.5 font-bold text-slate-900 dark:text-slate-100">' + escaparHTML(r.escola) + '</td>' +
@@ -1065,18 +1060,18 @@
     }
 
     function baixarArquivoCSV(nomeArquivo, cabecalhos, linhas) {
-      const escapar = function(val) {
-        const texto = String(val === null || val === undefined ? "" : val).replace(/"/g, '""');
+      var escapar = function(val) {
+        var texto = String(val === null || val === undefined ? "" : val).replace(/"/g, '""');
         return '"' + texto + '"';
       };
 
-      const conteudo = [cabecalhos.map(escapar).join(";")]
+      var conteudo = [cabecalhos.map(escapar).join(";")]
         .concat(linhas.map(function(linha) { return linha.map(escapar).join(";"); }))
         .join("\r\n");
 
-      const blob = new Blob(["\uFEFF" + conteudo], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
+      var blob = new Blob(["\uFEFF" + conteudo], { type: "text/csv;charset=utf-8;" });
+      var url = URL.createObjectURL(blob);
+      var link = document.createElement("a");
       link.href = url;
       link.download = nomeArquivo;
       document.body.appendChild(link);
@@ -1087,8 +1082,8 @@
 
     function exportarCSVNEE() {
       if (!unidadesFiltradasAtuaisNEE.length) return;
-      const cabecalhos = ["Unidade Escolar / CMEI", "Tipo", "Estudantes Únicos NEE", "Manhã", "Tarde", "Integral", "Noite", "Múltiplas Condições", "TEA", "Deficiência Intelectual", "TDAH", "Deficiência Física", "Surdez / Def. Auditiva", "Deficiência Visual", "Detalhamento por Condição"];
-      const linhas = unidadesFiltradasAtuaisNEE.map(function(u) {
+      var cabecalhos = ["Unidade Escolar / CMEI", "Tipo", "Estudantes Únicos NEE", "Manhã", "Tarde", "Integral", "Noite", "Múltiplas Condições", "TEA", "Deficiência Intelectual", "TDAH", "Deficiência Física", "Surdez / Def. Auditiva", "Deficiência Visual", "Detalhamento por Condição"];
+      var linhas = unidadesFiltradasAtuaisNEE.map(function(u) {
         return [u.escola, u.tipo, u.unicos, u.manha, u.tarde, u.integral, u.noite, u.multiplas, u.tea, u.di, u.tdah, u.df, u.auditiva, u.visual, u.detalheCondicoes];
       });
       baixarArquivoCSV("SEMEC_DEI_Estudantes_NEE_Unidades.csv", cabecalhos, linhas);
@@ -1096,8 +1091,8 @@
 
     function exportarCSVSurdez() {
       if (!registrosFiltradosAtuaisSurdez.length) return;
-      const cabecalhos = ["Unidade Escolar / CMEI", "Estudante", "Condição / Deficiência", "Utiliza Libras", "Projeto Bilíngue", "Tem Intérprete (TILS)", "Intérprete de Libras", "Observações / Terapias"];
-      const linhas = registrosFiltradosAtuaisSurdez.map(function(r) {
+      var cabecalhos = ["Unidade Escolar / CMEI", "Estudante", "Condição / Deficiência", "Utiliza Libras", "Projeto Bilíngue", "Tem Intérprete (TILS)", "Intérprete de Libras", "Observações / Terapias"];
+      var linhas = registrosFiltradosAtuaisSurdez.map(function(r) {
         return [r.escola, r.aluno, r.condicao, r.utilizaLibras, r.projetoBilingue, r.temInterpreteRaw, r.interprete, r.obs];
       });
       baixarArquivoCSV("SEMEC_DEI_Surdez_Interpretes_TILS.csv", cabecalhos, linhas);
