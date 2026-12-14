@@ -582,7 +582,7 @@
         listaCondEl.innerHTML = condicoes.map(function(c) {
           var largura = Math.max(3, Math.round((c.qtd / maxCond) * 100));
           var pct = formatarPct(c.qtd, total);
-          var nomeSeguro = c.nome.replace(/'/g, "\\'");
+          var nomeSeguro = c.nome.split("'").join("");
           return "<div onclick=\"filtrarPorTextoCondicao('" + nomeSeguro + "')\" title=\"Clique para filtrar escolas com " + escaparHTML(c.nome) + "\" class=\"cursor-pointer group\">" +
             "<div class=\"flex justify-between text-xs font-semibold mb-1\">" +
             "<span class=\"text-slate-700 dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 truncate pr-2 transition\">" + escaparHTML(c.nome) + "</span>" +
@@ -802,7 +802,7 @@
       var turnoEl = document.getElementById("filtroTurnoNEE");
       var condicaoEl = document.getElementById("filtroCondicaoNEE");
 
-      if (busca) partes.push("Busca: \"" + busca + "\"");
+      if (busca) partes.push("Busca: " + busca);
       if (tipoEl.value !== "TODOS") partes.push("Unidade: " + tipoEl.options[tipoEl.selectedIndex].text);
       if (turnoEl.value !== "TODOS") partes.push(turnoEl.options[turnoEl.selectedIndex].text);
       if (condicaoEl.value !== "TODAS") partes.push("Condição: " + condicaoEl.options[condicaoEl.selectedIndex].text);
@@ -963,7 +963,7 @@
 
       grid.innerHTML = lista.map(function(e) {
         var temDeficit = e.semTils > 0;
-        var escolaSegura = e.escola.replace(/'/g, "\\'");
+        var escolaSegura = e.escola.split("'").join("");
         var statusFiltro = temDeficit ? "SEM_TILS" : "TODOS";
         var classeCard = temDeficit
           ? "border-rose-200 dark:border-rose-900/70 bg-rose-50/40 dark:bg-rose-950/25"
@@ -1060,14 +1060,16 @@
     }
 
     function baixarArquivoCSV(nomeArquivo, cabecalhos, linhas) {
+      var aspa = String.fromCharCode(34);
+      var quebraLinha = String.fromCharCode(13, 10);
       var escapar = function(val) {
-        var texto = String(val === null || val === undefined ? "" : val).replace(/"/g, '""');
-        return '"' + texto + '"';
+        var texto = String(val === null || val === undefined ? "" : val).split(aspa).join(aspa + aspa);
+        return aspa + texto + aspa;
       };
 
       var conteudo = [cabecalhos.map(escapar).join(";")]
         .concat(linhas.map(function(linha) { return linha.map(escapar).join(";"); }))
-        .join("\r\n");
+        .join(quebraLinha);
 
       var blob = new Blob(["\uFEFF" + conteudo], { type: "text/csv;charset=utf-8;" });
       var url = URL.createObjectURL(blob);
