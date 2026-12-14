@@ -10,28 +10,11 @@
   </script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: #F8FAFC;
-      color: #0F172A;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
+    body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; color: #0F172A; transition: background-color 0.2s ease, color 0.2s ease; }
     html.dark body { background-color: #0B1120; color: #F1F5F9; }
-    .glass-card {
-      background: #FFFFFF;
-      border: 1px solid #E2E8F0;
-      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
-      transition: background-color 0.2s ease, border-color 0.2s ease;
-    }
-    html.dark .glass-card {
-      background: #1E293B;
-      border-color: #334155;
-      box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.35);
-    }
-    .hero-banner {
-      background: linear-gradient(90deg, #091536 0%, #122B70 55%, #1D4ED8 100%);
-      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.25);
-    }
+    .glass-card { background: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05); transition: background-color 0.2s ease, border-color 0.2s ease; }
+    html.dark .glass-card { background: #1E293B; border-color: #334155; box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.35); }
+    .hero-banner { background: linear-gradient(90deg, #091536 0%, #122B70 55%, #1D4ED8 100%); box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.25); }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
     html.dark ::-webkit-scrollbar-thumb { background: #475569; }
@@ -54,37 +37,23 @@
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
           <span>SEMEC TERESINA • INTELIGÊNCIA & GESTÃO 2027</span>
         </div>
-        <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight text-white">
-          Estudantes NEE & Intérpretes de Libras — DEI
-        </h1>
-        <p class="text-xs md:text-sm text-blue-100/90 mt-1.5 leading-relaxed">
-          Monitoramento integrado de Estudantes NEE (Censo Interno GED), contagem única por matrícula, atendimento bilíngue e atuação dos Intérpretes de Libras (TILS).
-        </p>
+        <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight text-white">Estudantes NEE & Intérpretes de Libras — DEI</h1>
+        <p class="text-xs md:text-sm text-blue-100/90 mt-1.5 leading-relaxed">Monitoramento integrado de Estudantes NEE (Censo Interno GED), contagem única por matrícula, atendimento bilíngue e atuação dos Intérpretes de Libras (TILS).</p>
       </div>
-
       <div class="flex flex-col items-start lg:items-end gap-2 shrink-0 no-print">
         <div class="flex flex-wrap items-center gap-2">
-          <button onclick="alternarTema()" id="btnTema" title="Alternar Modo Claro/Escuro" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-bold transition cursor-pointer">
-            <span id="iconeTema">🌙</span>
-            <span id="textoTema">Modo Escuro</span>
+          <button onclick="alternarTema()" id="btnTema" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-bold transition cursor-pointer">
+            <span id="iconeTema">🌙</span><span id="textoTema">Modo Escuro</span>
           </button>
-
-          <button onclick="imprimirRelatorioNEE()" title="Imprimir ou Salvar PDF do Quantitativo de Estudantes Únicos por Escola/CMEI" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-bold transition cursor-pointer">
-            <span>🖨️</span>
-            <span>Imprimir</span>
+          <button onclick="imprimirRelatorioNEE()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-bold transition cursor-pointer">
+            <span>🖨️</span><span>Imprimir</span>
           </button>
-
           <button id="btnAtualizarTopo" onclick="carregarDados(true)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-blue-50 text-slate-900 text-xs font-extrabold shadow-md transition cursor-pointer active:scale-95">
-            <svg id="iconeRefresh" class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-            </svg>
+            <svg id="iconeRefresh" class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
             <span>Atualizar Bases</span>
           </button>
         </div>
-
-        <span id="statusAtualizacaoTopo" class="text-[11px] text-blue-200 font-medium">
-          A iniciar sincronização...
-        </span>
+        <span id="statusAtualizacaoTopo" class="text-[11px] text-blue-200 font-medium">A iniciar sincronização...</span>
       </div>
     </div>
   </header>
@@ -99,11 +68,8 @@
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Base consolidada por escola/CMEI com contagem única de estudantes (sem duplicar comorbidades).</p>
         </div>
       </div>
-      <span class="px-3 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-950/60 group-hover:bg-blue-600 text-blue-700 dark:text-blue-300 group-hover:text-white text-xs font-bold transition shrink-0">
-        Abrir base ↗
-      </span>
+      <span class="px-3 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-950/60 group-hover:bg-blue-600 text-blue-700 dark:text-blue-300 group-hover:text-white text-xs font-bold transition shrink-0">Abrir base ↗</span>
     </a>
-
     <a href="https://docs.google.com/spreadsheets/d/1t804k7k7-9EMGXaXLRMsFX21sDSYk5eezjBUNVi3LN4/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-4 md:p-5 border-l-4 border-l-indigo-600 hover:border-indigo-400 hover:shadow-md transition flex items-center justify-between gap-4 group">
       <div class="flex items-start gap-3.5">
         <div class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 text-xl shrink-0">🤟</div>
@@ -113,9 +79,7 @@
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Monitoramento nominal de uso de Libras, Projeto Bilíngue e atuação dos Intérpretes (TILS).</p>
         </div>
       </div>
-      <span class="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 group-hover:bg-indigo-600 text-indigo-700 dark:text-indigo-300 group-hover:text-white text-xs font-bold transition shrink-0">
-        Abrir base ↗
-      </span>
+      <span class="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 group-hover:bg-indigo-600 text-indigo-700 dark:text-indigo-300 group-hover:text-white text-xs font-bold transition shrink-0">Abrir base ↗</span>
     </a>
   </div>
 
@@ -125,20 +89,12 @@
         <span class="px-2.5 py-1 rounded-md bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-300 text-[11px] font-extrabold uppercase tracking-wider whitespace-nowrap">Visão Analítica</span>
         <span id="badgeAtualizacao" class="text-xs font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">A preparar ligação...</span>
       </div>
-
-      <a id="badgeLeiTils" href="https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2010/lei/l12319.htm" target="_blank" rel="noopener noreferrer" title="TILS: Tradutor e Intérprete de Língua de Sinais • Lei nº 12.319/2010 (atualizada pela Lei nº 14.704/2023) — Abrir no Portal do Planalto" class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 hover:bg-indigo-100 dark:hover:bg-indigo-900/80 border border-indigo-200 dark:border-indigo-800/80 text-indigo-800 dark:text-indigo-300 text-[11px] font-semibold whitespace-nowrap shrink-0 transition">
-        <span>⚖️</span>
-        <span>Lei nº 12.319/10 • Lei nº 14.704/23</span>
-        <span class="font-bold">↗</span>
+      <a id="badgeLeiTils" href="https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2010/lei/l12319.htm" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 hover:bg-indigo-100 dark:hover:bg-indigo-900/80 border border-indigo-200 dark:border-indigo-800/80 text-indigo-800 dark:text-indigo-300 text-[11px] font-semibold whitespace-nowrap shrink-0 transition">
+        <span>⚖️</span><span>Lei nº 12.319/10 • Lei nº 14.704/23</span><span class="font-bold">↗</span>
       </a>
-
       <div class="flex items-center gap-2 shrink-0">
-        <button id="tabBtnNEE" onclick="alternarAba('NEE')" class="px-3.5 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold shadow-xs cursor-pointer whitespace-nowrap transition">
-          🧩 Panorama Geral NEE
-        </button>
-        <button id="tabBtnSurdez" onclick="alternarAba('SURDEZ')" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold cursor-pointer whitespace-nowrap transition">
-          🤟 Surdez & Intérpretes (TILS)
-        </button>
+        <button id="tabBtnNEE" onclick="alternarAba('NEE')" class="px-3.5 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold shadow-xs cursor-pointer whitespace-nowrap transition">🧩 Panorama Geral NEE</button>
+        <button id="tabBtnSurdez" onclick="alternarAba('SURDEZ')" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold cursor-pointer whitespace-nowrap transition">🤟 Surdez & Intérpretes (TILS)</button>
       </div>
     </div>
   </div>
@@ -151,30 +107,26 @@
   <div id="secaoNEE">
     <div id="secaoKpisCondicoesNEE">
       <div class="grid grid-cols-2 lg:grid-cols-5 gap-3.5 mb-5">
-        <div onclick="limparFiltrosNEE()" title="Clique para exibir todas as unidades" class="glass-card rounded-2xl p-4 border-t-4 border-t-blue-600 cursor-pointer hover:shadow-md transition flex flex-col justify-between">
+        <div onclick="limparFiltrosNEE()" class="glass-card rounded-2xl p-4 border-t-4 border-t-blue-600 cursor-pointer hover:shadow-md transition flex flex-col justify-between">
           <span class="text-[11px] font-bold uppercase tracking-tight text-slate-500 dark:text-slate-400">Estudantes Únicos NEE</span>
           <div id="kpiTotalUnicos" class="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white my-1">--</div>
           <span class="text-[11px] text-blue-700 dark:text-blue-400 font-semibold">100% • Matrículas únicas</span>
         </div>
-
-        <div onclick="aplicarFiltroRapidoNEE({ tipo: 'EM' })" title="Filtrar apenas Escolas Municipais" class="glass-card rounded-2xl p-4 border-t-4 border-t-indigo-600 cursor-pointer hover:shadow-md transition flex flex-col justify-between">
+        <div onclick="aplicarFiltroRapidoNEE({ tipo: 'EM' })" class="glass-card rounded-2xl p-4 border-t-4 border-t-indigo-600 cursor-pointer hover:shadow-md transition flex flex-col justify-between">
           <span class="text-[11px] font-bold uppercase tracking-tight text-slate-500 dark:text-slate-400">Escolas Municipais (EM)</span>
           <div id="kpiTotalEM" class="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white my-1">--</div>
           <span id="kpiPctEM" class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Ensino Fundamental</span>
         </div>
-
-        <div onclick="aplicarFiltroRapidoNEE({ tipo: 'CMEI' })" title="Filtrar apenas CMEIs" class="glass-card rounded-2xl p-4 border-t-4 border-t-emerald-600 cursor-pointer hover:shadow-md transition flex flex-col justify-between">
+        <div onclick="aplicarFiltroRapidoNEE({ tipo: 'CMEI' })" class="glass-card rounded-2xl p-4 border-t-4 border-t-emerald-600 cursor-pointer hover:shadow-md transition flex flex-col justify-between">
           <span class="text-[11px] font-bold uppercase tracking-tight text-slate-500 dark:text-slate-400">Educação Infantil (CMEI)</span>
           <div id="kpiTotalCMEI" class="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white my-1">--</div>
           <span id="kpiPctCMEI" class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Creche e Pré-Escola</span>
         </div>
-
-        <div onclick="aplicarFiltroRapidoNEE({ condicao: 'MULTIPLAS' })" title="Filtrar unidades com estudantes de múltiplas condições" class="glass-card rounded-2xl p-4 border-t-4 border-t-amber-500 cursor-pointer hover:shadow-md transition flex flex-col justify-between">
+        <div onclick="aplicarFiltroRapidoNEE({ condicao: 'MULTIPLAS' })" class="glass-card rounded-2xl p-4 border-t-4 border-t-amber-500 cursor-pointer hover:shadow-md transition flex flex-col justify-between">
           <span class="text-[11px] font-bold uppercase tracking-tight text-slate-500 dark:text-slate-400">Múltiplas Condições</span>
           <div id="kpiMultiplas" class="text-2xl md:text-3xl font-extrabold text-amber-600 dark:text-amber-400 my-1">--</div>
           <span id="kpiPctMultiplas" class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">2 ou mais registros no GED</span>
         </div>
-
         <div class="glass-card rounded-2xl p-4 border-t-4 border-t-slate-700 dark:border-t-slate-400 col-span-2 lg:col-span-1 flex flex-col justify-between">
           <span class="text-[11px] font-bold uppercase tracking-tight text-slate-500 dark:text-slate-400">Unidades Atendidas</span>
           <div id="kpiUnidadesNEE" class="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white my-1">--</div>
@@ -184,21 +136,17 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-5">
         <div class="lg:col-span-2 glass-card rounded-2xl p-5">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
-            <div>
-              <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Incidência por Deficiência / Transtorno</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Clique sobre uma condição para filtrar as escolas na tabela abaixo.</p>
-            </div>
+          <div class="mb-3.5">
+            <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Incidência por Deficiência / Transtorno</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Clique sobre uma condição para filtrar as escolas na tabela abaixo.</p>
           </div>
           <div id="listaCondicoes" class="space-y-3 max-h-[330px] overflow-y-auto pr-1 print-expand"></div>
         </div>
-
         <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4">
           <div>
             <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-2.5">Distribuição por Turno</h3>
             <div id="listaTurnos" class="space-y-2"></div>
           </div>
-
           <div class="pt-3.5 border-t border-slate-100 dark:border-slate-700">
             <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-2.5">Distribuição por Etapa</h3>
             <div id="listaEtapas" class="space-y-2"></div>
@@ -213,16 +161,13 @@
           <h3 class="text-base md:text-lg font-extrabold text-slate-900 dark:text-white">Quantitativo de Estudantes Únicos por Escola / CMEI</h3>
           <p class="text-xs text-slate-500 dark:text-slate-400">Clique nos cabeçalhos para ordenar ou use os filtros para refinar, imprimir em PDF ou exportar para Excel.</p>
         </div>
-
         <div class="flex flex-wrap items-center gap-2 no-print">
           <input type="text" id="filtroEscolaNEE" oninput="renderizarTabelaNEE()" placeholder="Buscar escola ou condição..." class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-xs outline-none focus:border-blue-600" />
-
           <select id="filtroTipoNEE" onchange="renderizarTabelaNEE()" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 outline-none">
             <option value="TODOS">Todas as Unidades</option>
             <option value="EM">Apenas Escolas (EM)</option>
             <option value="CMEI">Apenas CMEIs</option>
           </select>
-
           <select id="filtroTurnoNEE" onchange="renderizarTabelaNEE()" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 outline-none">
             <option value="TODOS">Todos os Turnos</option>
             <option value="MANHA">Turno: Manhã</option>
@@ -230,7 +175,6 @@
             <option value="INTEGRAL">Turno: Integral</option>
             <option value="NOITE">Turno: Noite</option>
           </select>
-
           <select id="filtroCondicaoNEE" onchange="renderizarTabelaNEE()" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 outline-none">
             <option value="TODAS">Todas as Condições</option>
             <option value="TEA">Com TEA</option>
@@ -241,25 +185,12 @@
             <option value="VISUAL">Com Def. Visual</option>
             <option value="MULTIPLAS">Com Múltiplas Condições (2+)</option>
           </select>
-
-          <button id="btnLimparFiltrosNEE" onclick="limparFiltrosNEE()" class="hidden px-3 py-2 rounded-xl bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-800 dark:text-white text-xs font-bold transition cursor-pointer">
-            ✕ Limpar
-          </button>
-
-          <button onclick="imprimirRelatorioNEE()" title="Imprimir ou Salvar PDF do recorte atual" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs transition cursor-pointer">
-            <span>🖨️</span>
-            <span>Imprimir / PDF</span>
-          </button>
-
-          <button onclick="exportarCSVNEE()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition cursor-pointer">
-            <span>📥</span>
-            <span>Exportar CSV</span>
-          </button>
+          <button id="btnLimparFiltrosNEE" onclick="limparFiltrosNEE()" class="hidden px-3 py-2 rounded-xl bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-800 dark:text-white text-xs font-bold transition cursor-pointer">✕ Limpar</button>
+          <button onclick="imprimirRelatorioNEE()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs transition cursor-pointer"><span>🖨️</span><span>Imprimir / PDF</span></button>
+          <button onclick="exportarCSVNEE()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition cursor-pointer"><span>📥</span><span>Exportar CSV</span></button>
         </div>
       </div>
-
       <div id="contadorEscolasNEE" class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-3">Carregando unidades...</div>
-
       <div class="overflow-x-auto max-h-[520px] overflow-y-auto border border-slate-200 dark:border-slate-700 rounded-xl print-expand">
         <table class="w-full text-left border-collapse">
           <thead class="bg-slate-100 dark:bg-slate-800 sticky top-0 z-10 text-[11px] font-extrabold uppercase text-slate-600 dark:text-slate-300 select-none">
@@ -291,37 +222,31 @@
         <div id="kpiSurdezTotal" class="text-2xl font-extrabold text-slate-900 dark:text-white my-1">--</div>
         <span id="kpiSurdezEscolas" class="text-[10.5px] text-slate-500 dark:text-slate-400 font-medium leading-tight">Em -- unidades</span>
       </div>
-
       <div onclick="aplicarFiltroRapidoSurdez('NECESSIDADE_TILS')" class="glass-card rounded-2xl p-3.5 border-t-4 border-t-purple-600 bg-purple-50/30 dark:bg-purple-950/20 cursor-pointer hover:shadow-md transition flex flex-col justify-between">
         <span class="text-[10px] font-bold uppercase tracking-tight text-purple-700 dark:text-purple-300 whitespace-nowrap">Necessidade TILS</span>
         <div id="kpiNecessidadeTils" class="text-2xl font-extrabold text-purple-800 dark:text-purple-300 my-1">--</div>
         <span id="kpiCoberturaTils" class="text-[10.5px] text-purple-700 dark:text-purple-300 font-semibold leading-tight">--% atendidos</span>
       </div>
-
       <div onclick="aplicarFiltroRapidoSurdez('COM_TILS')" class="glass-card rounded-2xl p-3.5 border-t-4 border-t-emerald-600 cursor-pointer hover:shadow-md transition flex flex-col justify-between">
         <span class="text-[10px] font-bold uppercase tracking-tight text-slate-500 dark:text-slate-400 whitespace-nowrap">Atendidos por TILS</span>
         <div id="kpiComTils" class="text-2xl font-extrabold text-emerald-700 dark:text-emerald-400 my-1">--</div>
         <span id="kpiQtdInterpretes" class="text-[10px] text-emerald-700 dark:text-emerald-400 font-semibold leading-tight">-- TILS ativos</span>
       </div>
-
       <div onclick="aplicarFiltroRapidoSurdez('SEM_TILS')" class="glass-card rounded-2xl p-3.5 border-t-4 border-t-rose-600 bg-rose-50/40 dark:bg-rose-950/30 cursor-pointer hover:shadow-md transition flex flex-col justify-between">
         <span class="text-[10px] font-bold uppercase tracking-tight text-rose-700 dark:text-rose-400 whitespace-nowrap">Déficit de TILS</span>
         <div id="kpiSemTils" class="text-2xl font-extrabold text-rose-700 dark:text-rose-400 my-1">--</div>
         <span id="kpiPctSemTils" class="text-[10px] text-rose-600 dark:text-rose-300 font-medium leading-tight">Demanda prioritária</span>
       </div>
-
       <div onclick="aplicarFiltroRapidoSurdez('NAO_PRECISA')" class="glass-card rounded-2xl p-3.5 border-t-4 border-t-slate-400 cursor-pointer hover:shadow-md transition flex flex-col justify-between">
         <span class="text-[10px] font-bold uppercase tracking-tight text-slate-500 dark:text-slate-400 whitespace-nowrap">Sem Demanda TILS</span>
         <div id="kpiNaoPrecisaTils" class="text-2xl font-extrabold text-slate-700 dark:text-slate-200 my-1">--</div>
         <span id="kpiPctNaoPrecisa" class="text-[10px] text-slate-500 dark:text-slate-400 font-medium leading-tight">Oralizados / não usuários</span>
       </div>
-
       <div onclick="aplicarFiltroRapidoSurdez('USA_LIBRAS')" class="glass-card rounded-2xl p-3.5 border-t-4 border-t-blue-600 cursor-pointer hover:shadow-md transition flex flex-col justify-between">
         <span class="text-[10px] font-bold uppercase tracking-tight text-slate-500 dark:text-slate-400 whitespace-nowrap">Uso de Libras</span>
         <div id="kpiUsaLibras" class="text-2xl font-extrabold text-blue-700 dark:text-blue-400 my-1">--</div>
         <span id="kpiDesenvLibras" class="text-[10px] text-blue-600 dark:text-blue-300 font-medium leading-tight">+ -- em aquisição</span>
       </div>
-
       <div onclick="aplicarFiltroRapidoSurdez('BILINGUE')" class="glass-card rounded-2xl p-3.5 border-t-4 border-t-amber-500 cursor-pointer hover:shadow-md transition flex flex-col justify-between">
         <span class="text-[10px] font-bold uppercase tracking-tight text-slate-500 dark:text-slate-400 whitespace-nowrap">Projeto Bilíngue</span>
         <div id="kpiBilingue" class="text-2xl font-extrabold text-amber-700 dark:text-amber-400 my-1">--</div>
@@ -332,18 +257,12 @@
     <div id="painelPrioridadeTils" class="glass-card rounded-2xl p-5 mb-5 border-l-4 border-l-rose-600">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3.5">
         <div>
-          <div class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-400">
-            <span>🚨 Monitoramento de Lotação TILS</span>
-          </div>
+          <div class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-400"><span>🚨 Monitoramento de Lotação TILS</span></div>
           <h3 class="text-base font-extrabold text-slate-900 dark:text-white mt-0.5">Prioridade de Atendimento por Unidade Escolar</h3>
           <p class="text-xs text-slate-500 dark:text-slate-400">Clique em uma unidade para filtrar os estudantes dela na tabela nominal abaixo.</p>
         </div>
-
-        <button id="btnToggleEscolasTils" onclick="alternarExibicaoEscolasTils()" class="self-start sm:self-auto px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 transition cursor-pointer no-print">
-          Mostrar todas as escolas
-        </button>
+        <button id="btnToggleEscolasTils" onclick="alternarExibicaoEscolasTils()" class="self-start sm:self-auto px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 transition cursor-pointer no-print">Mostrar todas as escolas</button>
       </div>
-
       <div id="gridPrioridadeTils" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
     </div>
 
@@ -353,10 +272,8 @@
           <h3 class="text-base md:text-lg font-extrabold text-slate-900 dark:text-white">Acompanhamento Nominal — Surdez, Deficiência Auditiva e Intérpretes</h3>
           <p class="text-xs text-slate-500 dark:text-slate-400">Filtre por escola, status de atendimento por intérprete (TILS) ou perfil linguístico.</p>
         </div>
-
         <div class="flex flex-wrap items-center gap-2 no-print">
           <input type="text" id="filtroBuscaSurdez" oninput="renderizarTabelaSurdez()" placeholder="Buscar aluno, escola ou intérprete..." class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-xs outline-none focus:border-indigo-600" />
-
           <select id="filtroStatusTils" onchange="renderizarTabelaSurdez()" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 outline-none">
             <option value="TODOS">Status TILS (Todos)</option>
             <option value="NECESSIDADE_TILS">📌 Necessidade TILS (Atendidos + Déficit)</option>
@@ -366,20 +283,11 @@
             <option value="USA_LIBRAS">Usuários de Libras</option>
             <option value="BILINGUE">Projeto Bilíngue</option>
           </select>
-
-          <button id="btnLimparFiltrosSurdez" onclick="limparFiltrosSurdez()" class="hidden px-3 py-2 rounded-xl bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-800 dark:text-white text-xs font-bold transition cursor-pointer">
-            ✕ Limpar
-          </button>
-
-          <button onclick="exportarCSVSurdez()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition cursor-pointer">
-            <span>📥</span>
-            <span>Exportar CSV</span>
-          </button>
+          <button id="btnLimparFiltrosSurdez" onclick="limparFiltrosSurdez()" class="hidden px-3 py-2 rounded-xl bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-800 dark:text-white text-xs font-bold transition cursor-pointer">✕ Limpar</button>
+          <button onclick="exportarCSVSurdez()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition cursor-pointer"><span>📥</span><span>Exportar CSV</span></button>
         </div>
       </div>
-
       <div id="contadorSurdez" class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-3">Carregando registros...</div>
-
       <div class="overflow-x-auto max-h-[540px] overflow-y-auto border border-slate-200 dark:border-slate-700 rounded-xl print-expand">
         <table class="w-full text-left border-collapse">
           <thead class="bg-slate-100 dark:bg-slate-800 sticky top-0 z-10 text-[11px] font-extrabold uppercase text-slate-600 dark:text-slate-300">
@@ -402,11 +310,9 @@
 
   <script>
     var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxFAfR_9LTkDTRaDV-HNe359xLMS3OErca-8gb7NMfkTIHRNjGAu-IWtNdyVc7Di2dvOA/exec";
-
     var unidadesConsolidadasNEE = [];
     var unidadesFiltradasAtuaisNEE = [];
     var ordenacaoNEE = { campo: "unicos", direcao: "desc" };
-
     var registrosSurdezFormatados = [];
     var registrosFiltradosAtuaisSurdez = [];
     var resumoEscolasTils = [];
@@ -415,8 +321,7 @@
 
     function aplicarTemaInicial() {
       try {
-        var salvo = localStorage.getItem("dei_nee_libras_theme");
-        if (salvo === "dark") {
+        if (localStorage.getItem("dei_nee_libras_theme") === "dark") {
           document.documentElement.classList.add("dark");
           document.getElementById("iconeTema").textContent = "☀️";
           document.getElementById("textoTema").textContent = "Modo Claro";
@@ -425,11 +330,8 @@
     }
 
     function alternarTema() {
-      var html = document.documentElement;
-      var ficouEscuro = html.classList.toggle("dark");
-      try {
-        localStorage.setItem("dei_nee_libras_theme", ficouEscuro ? "dark" : "light");
-      } catch (e) {}
+      var ficouEscuro = document.documentElement.classList.toggle("dark");
+      try { localStorage.setItem("dei_nee_libras_theme", ficouEscuro ? "dark" : "light"); } catch (e) {}
       document.getElementById("iconeTema").textContent = ficouEscuro ? "☀️" : "🌙";
       document.getElementById("textoTema").textContent = ficouEscuro ? "Modo Claro" : "Modo Escuro";
     }
@@ -440,9 +342,7 @@
       var btnNEE = document.getElementById("tabBtnNEE");
       var btnSurdez = document.getElementById("tabBtnSurdez");
       var badgeLeiTils = document.getElementById("badgeLeiTils");
-
       var classeInativa = "px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold cursor-pointer whitespace-nowrap transition";
-
       if (aba === "NEE") {
         secaoNEE.classList.remove("hidden");
         secaoSurdez.classList.add("hidden");
@@ -462,7 +362,6 @@
       var icone = document.getElementById("iconeRefresh");
       var statusTopo = document.getElementById("statusAtualizacaoTopo");
       var badge = document.getElementById("badgeAtualizacao");
-
       if (carregando) {
         icone.classList.add("animate-spin");
         statusTopo.textContent = "A consultar Apps Script...";
@@ -475,11 +374,7 @@
     }
 
     function normalizarTexto(str) {
-      return String(str || "")
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .toUpperCase()
-        .trim();
+      return String(str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().trim();
     }
 
     function formatarPct(parte, total) {
@@ -489,66 +384,42 @@
 
     function escaparHTML(str) {
       return String(str === null || str === undefined ? "" : str)
-        .replace(/&/g, "&")
-        .replace(/</g, "<")
-        .replace(/>/g, ">")
-        .replace(/"/g, """);
+        .replace(/&/g, "&").replace(/</g, "<").replace(/>/g, ">").replace(/"/g, """);
     }
 
     function carregarDados(forcar) {
       var alertaErro = document.getElementById("alertaErro");
       alertaErro.classList.add("hidden");
       setEstadoCarregamento(true);
-
-      var url = forcar
-        ? SCRIPT_URL + "?nocache=1&t=" + Date.now()
-        : SCRIPT_URL + "?t=" + Date.now();
-
+      var url = forcar ? SCRIPT_URL + "?nocache=1&t=" + Date.now() : SCRIPT_URL + "?t=" + Date.now();
       fetch(url, { method: "GET", redirect: "follow" })
-        .then(function(resposta) {
-          if (!resposta.ok) {
-            throw new Error("Erro HTTP " + resposta.status + " ao aceder ao Web App.");
-          }
-          return resposta.json();
+        .then(function(r) {
+          if (!r.ok) throw new Error("Erro HTTP " + r.status);
+          return r.json();
         })
         .then(function(json) {
-          if (json && json.status === "error") {
-            throw new Error(json.message || "Erro devolvido pelo Google Apps Script.");
-          }
-
+          if (json && json.status === "error") throw new Error(json.message || "Erro no Apps Script");
           var raiz = json.dados || json.data || json;
-
           if (!forcar && !tentativaSemCacheFeita && raiz && raiz.nee && raiz.nee.totalUnicos === 0) {
             tentativaSemCacheFeita = true;
             carregarDados(true);
             return;
           }
-
           processarRetornoScript(raiz);
-
-          var carimbo = raiz.atualizadoEm
-            ? "Atualizado em " + raiz.atualizadoEm
-            : "Sincronizado às " + new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
-
+          var carimbo = raiz.atualizadoEm ? "Atualizado em " + raiz.atualizadoEm : "Sincronizado às " + new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
           setEstadoCarregamento(false, carimbo);
         })
         .catch(function(erro) {
-          console.error("Erro ao carregar dados:", erro);
           setEstadoCarregamento(false, "Falha na sincronização");
           alertaErro.classList.remove("hidden");
-          document.getElementById("mensagemErro").textContent =
-            "Detalhe técnico: " + (erro && erro.message ? erro.message : String(erro));
+          document.getElementById("mensagemErro").textContent = "Detalhe técnico: " + (erro && erro.message ? erro.message : String(erro));
         });
     }
 
     function processarRetornoScript(raiz) {
       if (!raiz || typeof raiz !== "object") return;
-      if (raiz.nee && typeof raiz.nee === "object" && !Array.isArray(raiz.nee)) {
-        renderizarPainelNEEConsolidado(raiz.nee);
-      }
-      if (raiz.surdez && typeof raiz.surdez === "object" && !Array.isArray(raiz.surdez)) {
-        renderizarPainelSurdezConsolidado(raiz.surdez);
-      }
+      if (raiz.nee && typeof raiz.nee === "object" && !Array.isArray(raiz.nee)) renderizarPainelNEEConsolidado(raiz.nee);
+      if (raiz.surdez && typeof raiz.surdez === "object" && !Array.isArray(raiz.surdez)) renderizarPainelSurdezConsolidado(raiz.surdez);
     }
 
     function renderizarPainelNEEConsolidado(nee) {
@@ -583,44 +454,33 @@
           var largura = Math.max(3, Math.round((c.qtd / maxCond) * 100));
           var pct = formatarPct(c.qtd, total);
           var nomeSeguro = c.nome.split("'").join("");
-          return "<div onclick=\"filtrarPorTextoCondicao('" + nomeSeguro + "')\" title=\"Clique para filtrar escolas com " + escaparHTML(c.nome) + "\" class=\"cursor-pointer group\">" +
+          return "<div onclick=\"filtrarPorTextoCondicao('" + nomeSeguro + "')\" class=\"cursor-pointer group\">" +
             "<div class=\"flex justify-between text-xs font-semibold mb-1\">" +
             "<span class=\"text-slate-700 dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 truncate pr-2 transition\">" + escaparHTML(c.nome) + "</span>" +
             "<span class=\"text-slate-900 dark:text-white font-bold shrink-0\">" + c.qtd.toLocaleString("pt-BR") + " <span class=\"text-slate-400 font-normal\">(" + pct + ")</span></span>" +
-            "</div>" +
-            "<div class=\"w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden\">" +
-            "<div class=\"h-full bg-blue-600 group-hover:bg-blue-500 rounded-full transition-all\" style=\"width: " + largura + "%\"></div>" +
-            "</div></div>";
+            "</div><div class=\"w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden\">" +
+            "<div class=\"h-full bg-blue-600 group-hover:bg-blue-500 rounded-full transition-all\" style=\"width: " + largura + "%\"></div></div></div>";
         }).join("");
       }
 
       var turnos = Object.entries(nee.porTurno || {}).filter(function(item) { return item[1] > 0; }).sort(function(a, b) { return b[1] - a[1]; });
       document.getElementById("listaTurnos").innerHTML = turnos.map(function(item) {
-        var nome = item[0];
-        var qtd = item[1];
-        var pct = formatarPct(qtd, total);
-        var norm = normalizarTexto(nome);
-        var filtroVal = "TODOS";
+        var nome = item[0], qtd = item[1], pct = formatarPct(qtd, total), norm = normalizarTexto(nome), filtroVal = "TODOS";
         if (norm.indexOf("MANHA") !== -1) filtroVal = "MANHA";
         else if (norm.indexOf("TARDE") !== -1) filtroVal = "TARDE";
         else if (norm.indexOf("INTEGRAL") !== -1) filtroVal = "INTEGRAL";
         else if (norm.indexOf("NOITE") !== -1) filtroVal = "NOITE";
-
         return "<div onclick=\"aplicarFiltroRapidoNEE({ turno: '" + filtroVal + "' })\" class=\"flex items-center justify-between text-xs bg-slate-50 dark:bg-slate-800/80 hover:bg-blue-50 dark:hover:bg-slate-700 px-3 py-2 rounded-lg cursor-pointer transition\">" +
           "<span class=\"font-semibold text-slate-700 dark:text-slate-200\">" + escaparHTML(nome) + "</span>" +
-          "<span class=\"font-extrabold text-slate-900 dark:text-white\">" + qtd.toLocaleString("pt-BR") + " <span class=\"text-slate-400 font-medium\">(" + pct + ")</span></span>" +
-          "</div>";
+          "<span class=\"font-extrabold text-slate-900 dark:text-white\">" + qtd.toLocaleString("pt-BR") + " <span class=\"text-slate-400 font-medium\">(" + pct + ")</span></span></div>";
       }).join("");
 
       var etapas = Object.entries(nee.porEtapa || {}).filter(function(item) { return item[1] > 0; });
       document.getElementById("listaEtapas").innerHTML = etapas.map(function(item) {
-        var nome = item[0];
-        var qtd = item[1];
-        var pct = formatarPct(qtd, total);
+        var nome = item[0], qtd = item[1], pct = formatarPct(qtd, total);
         return "<div class=\"flex items-center justify-between text-xs bg-slate-50 dark:bg-slate-800/80 px-3 py-2 rounded-lg\">" +
           "<span class=\"font-semibold text-slate-700 dark:text-slate-200\">" + escaparHTML(nome) + "</span>" +
-          "<span class=\"font-extrabold text-slate-900 dark:text-white\">" + qtd.toLocaleString("pt-BR") + " <span class=\"text-slate-400 font-medium\">(" + pct + ")</span></span>" +
-          "</div>";
+          "<span class=\"font-extrabold text-slate-900 dark:text-white\">" + qtd.toLocaleString("pt-BR") + " <span class=\"text-slate-400 font-medium\">(" + pct + ")</span></span></div>";
       }).join("");
 
       unidadesConsolidadasNEE = (nee.unidades || []).map(function(u) {
@@ -628,21 +488,12 @@
           escola: u.escola || "",
           tipo: u.tipo || (normalizarTexto(u.escola).indexOf("CMEI") === 0 ? "CMEI" : "EM"),
           unicos: u.total || u.unicos || 0,
-          manha: u.manha || 0,
-          tarde: u.tarde || 0,
-          integral: u.integral || 0,
-          noite: u.noite || 0,
-          multiplas: u.multiplas || 0,
-          tea: u.tea || 0,
-          di: u.di || 0,
-          tdah: u.tdah || 0,
-          df: u.df || 0,
-          auditiva: u.auditiva || 0,
-          visual: u.visual || 0,
+          manha: u.manha || 0, tarde: u.tarde || 0, integral: u.integral || 0, noite: u.noite || 0,
+          multiplas: u.multiplas || 0, tea: u.tea || 0, di: u.di || 0, tdah: u.tdah || 0,
+          df: u.df || 0, auditiva: u.auditiva || 0, visual: u.visual || 0,
           detalheCondicoes: u.detalheCondicoes || ""
         };
       });
-
       renderizarTabelaNEE();
     }
 
@@ -679,8 +530,7 @@
     }
 
     function atualizarIndicadoresOrdenacaoNEE() {
-      var campos = ["escola", "unicos", "manha", "tarde", "integral", "multiplas", "tea", "di", "tdah"];
-      campos.forEach(function(c) {
+      ["escola", "unicos", "manha", "tarde", "integral", "multiplas", "tea", "di", "tdah"].forEach(function(c) {
         var el = document.getElementById("sort_" + c);
         if (!el) return;
         if (ordenacaoNEE.campo === c) {
@@ -698,9 +548,7 @@
       var tipo = document.getElementById("filtroTipoNEE").value;
       var turno = document.getElementById("filtroTurnoNEE").value;
       var condicao = document.getElementById("filtroCondicaoNEE").value;
-
-      var temFiltroAtivo = busca !== "" || tipo !== "TODOS" || turno !== "TODOS" || condicao !== "TODAS";
-      document.getElementById("btnLimparFiltrosNEE").classList.toggle("hidden", !temFiltroAtivo);
+      document.getElementById("btnLimparFiltrosNEE").classList.toggle("hidden", !(busca !== "" || tipo !== "TODOS" || turno !== "TODOS" || condicao !== "TODAS"));
 
       var filtradas = unidadesConsolidadasNEE.filter(function(u) {
         if (busca && normalizarTexto(u.escola).indexOf(busca) === -1 && normalizarTexto(u.detalheCondicoes).indexOf(busca) === -1) return false;
@@ -721,9 +569,7 @@
 
       filtradas.sort(function(a, b) {
         var mult = ordenacaoNEE.direcao === "asc" ? 1 : -1;
-        if (ordenacaoNEE.campo === "escola") {
-          return a.escola.localeCompare(b.escola, "pt-BR") * mult;
-        }
+        if (ordenacaoNEE.campo === "escola") return a.escola.localeCompare(b.escola, "pt-BR") * mult;
         return ((a[ordenacaoNEE.campo] || 0) - (b[ordenacaoNEE.campo] || 0)) * mult;
       });
 
@@ -731,19 +577,12 @@
       atualizarIndicadoresOrdenacaoNEE();
 
       var totais = filtradas.reduce(function(acc, u) {
-        acc.unicos += u.unicos;
-        acc.manha += u.manha;
-        acc.tarde += u.tarde;
-        acc.integral += u.integral;
-        acc.multiplas += u.multiplas;
-        acc.tea += u.tea;
-        acc.di += u.di;
-        acc.tdah += u.tdah;
+        acc.unicos += u.unicos; acc.manha += u.manha; acc.tarde += u.tarde; acc.integral += u.integral;
+        acc.multiplas += u.multiplas; acc.tea += u.tea; acc.di += u.di; acc.tdah += u.tdah;
         return acc;
       }, { unicos: 0, manha: 0, tarde: 0, integral: 0, multiplas: 0, tea: 0, di: 0, tdah: 0 });
 
-      document.getElementById("contadorEscolasNEE").textContent =
-        "A exibir " + filtradas.length + " de " + unidadesConsolidadasNEE.length + " unidades • " + totais.unicos.toLocaleString("pt-BR") + " estudantes únicos NEE";
+      document.getElementById("contadorEscolasNEE").textContent = "A exibir " + filtradas.length + " de " + unidadesConsolidadasNEE.length + " unidades • " + totais.unicos.toLocaleString("pt-BR") + " estudantes únicos NEE";
 
       var tbody = document.getElementById("corpoTabelaNEE");
       var tfoot = document.getElementById("rodapeTabelaNEE");
@@ -755,16 +594,10 @@
       }
 
       tbody.innerHTML = filtradas.map(function(u) {
-        var badges = u.detalheCondicoes
-          ? u.detalheCondicoes.split(" | ").map(function(item) {
-              return "<span class=\"inline-block px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px] font-medium mr-1 mb-1\">" + escaparHTML(item) + "</span>";
-            }).join("")
-          : "<span class=\"text-slate-400\">—</span>";
-
-        var corTipo = u.tipo === "CMEI"
-          ? "bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300"
-          : "bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300";
-
+        var badges = u.detalheCondicoes ? u.detalheCondicoes.split(" | ").map(function(item) {
+          return "<span class=\"inline-block px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px] font-medium mr-1 mb-1\">" + escaparHTML(item) + "</span>";
+        }).join("") : "<span class=\"text-slate-400\">—</span>";
+        var corTipo = u.tipo === "CMEI" ? "bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300" : "bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300";
         return "<tr class=\"hover:bg-blue-50/40 dark:hover:bg-slate-800/70 transition\">" +
           "<td class=\"py-2.5 px-3.5 font-bold text-slate-900 dark:text-slate-100\">" + escaparHTML(u.escola) + "</td>" +
           "<td class=\"py-2.5 px-2 text-center\"><span class=\"px-2 py-0.5 rounded-md text-[10px] font-extrabold " + corTipo + "\">" + escaparHTML(u.tipo) + "</span></td>" +
@@ -776,23 +609,15 @@
           "<td class=\"py-2.5 px-2 text-center font-semibold text-slate-800 dark:text-slate-200\">" + (u.tea || "-") + "</td>" +
           "<td class=\"py-2.5 px-2 text-center font-semibold text-slate-800 dark:text-slate-200\">" + (u.di || "-") + "</td>" +
           "<td class=\"py-2.5 px-2 text-center font-semibold text-slate-800 dark:text-slate-200\">" + (u.tdah || "-") + "</td>" +
-          "<td class=\"py-2.5 px-3.5\">" + badges + "</td>" +
-          "</tr>";
+          "<td class=\"py-2.5 px-3.5\">" + badges + "</td></tr>";
       }).join("");
 
-      tfoot.innerHTML = "<tr>" +
-        "<td class=\"py-2.5 px-3.5 uppercase text-[11px]\">Total do Recorte (" + filtradas.length + " unidades)</td>" +
-        "<td class=\"py-2.5 px-2 text-center\">—</td>" +
+      tfoot.innerHTML = "<tr><td class=\"py-2.5 px-3.5 uppercase text-[11px]\">Total do Recorte (" + filtradas.length + " unidades)</td><td class=\"py-2.5 px-2 text-center\">—</td>" +
         "<td class=\"py-2.5 px-2.5 text-center text-blue-700 dark:text-blue-300\">" + totais.unicos.toLocaleString("pt-BR") + "</td>" +
-        "<td class=\"py-2.5 px-2 text-center\">" + totais.manha.toLocaleString("pt-BR") + "</td>" +
-        "<td class=\"py-2.5 px-2 text-center\">" + totais.tarde.toLocaleString("pt-BR") + "</td>" +
-        "<td class=\"py-2.5 px-2 text-center\">" + totais.integral.toLocaleString("pt-BR") + "</td>" +
-        "<td class=\"py-2.5 px-2 text-center text-amber-700 dark:text-amber-400\">" + totais.multiplas.toLocaleString("pt-BR") + "</td>" +
-        "<td class=\"py-2.5 px-2 text-center\">" + totais.tea.toLocaleString("pt-BR") + "</td>" +
-        "<td class=\"py-2.5 px-2 text-center\">" + totais.di.toLocaleString("pt-BR") + "</td>" +
-        "<td class=\"py-2.5 px-2 text-center\">" + totais.tdah.toLocaleString("pt-BR") + "</td>" +
-        "<td class=\"py-2.5 px-3.5 text-[11px] font-medium text-slate-500 dark:text-slate-400\">Contagem única por matrícula</td>" +
-        "</tr>";
+        "<td class=\"py-2.5 px-2 text-center\">" + totais.manha.toLocaleString("pt-BR") + "</td><td class=\"py-2.5 px-2 text-center\">" + totais.tarde.toLocaleString("pt-BR") + "</td>" +
+        "<td class=\"py-2.5 px-2 text-center\">" + totais.integral.toLocaleString("pt-BR") + "</td><td class=\"py-2.5 px-2 text-center text-amber-700 dark:text-amber-400\">" + totais.multiplas.toLocaleString("pt-BR") + "</td>" +
+        "<td class=\"py-2.5 px-2 text-center\">" + totais.tea.toLocaleString("pt-BR") + "</td><td class=\"py-2.5 px-2 text-center\">" + totais.di.toLocaleString("pt-BR") + "</td>" +
+        "<td class=\"py-2.5 px-2 text-center\">" + totais.tdah.toLocaleString("pt-BR") + "</td><td class=\"py-2.5 px-3.5 text-[11px] font-medium text-slate-500 dark:text-slate-400\">Contagem única por matrícula</td></tr>";
     }
 
     function obterDescricaoFiltrosNEE() {
@@ -801,94 +626,57 @@
       var tipoEl = document.getElementById("filtroTipoNEE");
       var turnoEl = document.getElementById("filtroTurnoNEE");
       var condicaoEl = document.getElementById("filtroCondicaoNEE");
-
       if (busca) partes.push("Busca: " + busca);
       if (tipoEl.value !== "TODOS") partes.push("Unidade: " + tipoEl.options[tipoEl.selectedIndex].text);
       if (turnoEl.value !== "TODOS") partes.push(turnoEl.options[turnoEl.selectedIndex].text);
       if (condicaoEl.value !== "TODAS") partes.push("Condição: " + condicaoEl.options[condicaoEl.selectedIndex].text);
-
       return partes.length > 0 ? partes.join("  •  ") : "Todas as Unidades da Rede Municipal (Recorte Completo)";
     }
 
     function imprimirRelatorioNEE() {
       alternarAba("NEE");
-
-      if (!unidadesFiltradasAtuaisNEE.length) {
-        alert("Não há unidades no filtro atual para imprimir.");
-        return;
-      }
-
+      if (!unidadesFiltradasAtuaisNEE.length) { alert("Não há unidades no filtro atual para imprimir."); return; }
       var totais = unidadesFiltradasAtuaisNEE.reduce(function(acc, u) {
-        acc.unicos += u.unicos;
-        acc.manha += u.manha;
-        acc.tarde += u.tarde;
-        acc.integral += u.integral;
-        acc.multiplas += u.multiplas;
-        acc.tea += u.tea;
-        acc.di += u.di;
-        acc.tdah += u.tdah;
+        acc.unicos += u.unicos; acc.manha += u.manha; acc.tarde += u.tarde; acc.integral += u.integral;
+        acc.multiplas += u.multiplas; acc.tea += u.tea; acc.di += u.di; acc.tdah += u.tdah;
         return acc;
       }, { unicos: 0, manha: 0, tarde: 0, integral: 0, multiplas: 0, tea: 0, di: 0, tdah: 0 });
-
       var janelaPrint = window.open("", "_blank", "width=1120,height=780");
-      if (!janelaPrint) {
-        window.print();
-        return;
-      }
-
+      if (!janelaPrint) { window.print(); return; }
       var doc = janelaPrint.document;
       doc.title = "Relatório NEE — DEI SEMEC";
-
       var styleEl = doc.createElement("style");
       styleEl.textContent = "@page{size:A4 landscape;margin:12mm}*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;color:#0F172A;font-size:11px}.topo{display:flex;justify-content:space-between;border-bottom:2px solid #091536;padding-bottom:10px;margin-bottom:10px}.orgao{font-size:10px;font-weight:700;text-transform:uppercase;color:#1D4ED8}.titulo{font-size:17px;font-weight:800;color:#091536;margin:3px 0}.subtitulo{font-size:11px;color:#475569}.meta{text-align:right;font-size:10px;color:#475569;line-height:1.5}.filtro-box{background:#F1F5F9;border:1px solid #CBD5E1;border-radius:6px;padding:7px 10px;margin-bottom:10px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #CBD5E1;padding:5px 6px}thead th{background:#091536;color:#FFF;font-size:10px;text-transform:uppercase;-webkit-print-color-adjust:exact;print-color-adjust:exact}tbody tr:nth-child(even){background:#F8FAFC}tfoot td{background:#E2E8F0;font-weight:800;border-top:2px solid #091536;-webkit-print-color-adjust:exact;print-color-adjust:exact}";
       doc.head.appendChild(styleEl);
-
       var corpoHtml = "<div class='topo'><div><div class='orgao'>Secretaria Municipal de Educação de Teresina (SEMEC) • Divisão de Educação Inclusiva (DEI)</div><div class='titulo'>Quantitativo de Estudantes Únicos NEE por Escola / CMEI</div><div class='subtitulo'>Base: Censo Interno GED (Contagem única por matrícula, sem duplicar comorbidades)</div></div>" +
         "<div class='meta'><div><strong>Emitido em:</strong> " + new Date().toLocaleString("pt-BR") + "</div><div><strong>Unidades no recorte:</strong> " + unidadesFiltradasAtuaisNEE.length + " de " + unidadesConsolidadasNEE.length + "</div><div><strong>Total de Estudantes Únicos:</strong> " + totais.unicos.toLocaleString("pt-BR") + "</div></div></div>" +
         "<div class='filtro-box'><strong>Filtro aplicado:</strong> " + escaparHTML(obterDescricaoFiltrosNEE()) + "</div>" +
         "<table><thead><tr><th>#</th><th>Unidade Escolar / CMEI</th><th>Tipo</th><th>Únicos NEE</th><th>Manhã</th><th>Tarde</th><th>Integral</th><th>Múltip.</th><th>TEA</th><th>DI</th><th>TDAH</th><th>Detalhamento por Condição</th></tr></thead><tbody>";
-
       unidadesFiltradasAtuaisNEE.forEach(function(u, idx) {
         corpoHtml += "<tr><td style='text-align:center'>" + (idx + 1) + "</td><td style='font-weight:700'>" + escaparHTML(u.escola) + "</td><td style='text-align:center'>" + escaparHTML(u.tipo) + "</td><td style='text-align:center;font-weight:800;background:#EFF6FF;color:#1E3A8A'>" + u.unicos + "</td><td style='text-align:center'>" + (u.manha || "-") + "</td><td style='text-align:center'>" + (u.tarde || "-") + "</td><td style='text-align:center'>" + (u.integral || "-") + "</td><td style='text-align:center;color:#B45309;font-weight:600'>" + (u.multiplas || "-") + "</td><td style='text-align:center'>" + (u.tea || "-") + "</td><td style='text-align:center'>" + (u.di || "-") + "</td><td style='text-align:center'>" + (u.tdah || "-") + "</td><td style='font-size:10px'>" + escaparHTML(u.detalheCondicoes || "—") + "</td></tr>";
       });
-
       corpoHtml += "</tbody><tfoot><tr><td colspan='3'>TOTAL DO RECORTE (" + unidadesFiltradasAtuaisNEE.length + " UNIDADES)</td><td style='text-align:center;color:#1E3A8A'>" + totais.unicos.toLocaleString("pt-BR") + "</td><td style='text-align:center'>" + totais.manha.toLocaleString("pt-BR") + "</td><td style='text-align:center'>" + totais.tarde.toLocaleString("pt-BR") + "</td><td style='text-align:center'>" + totais.integral.toLocaleString("pt-BR") + "</td><td style='text-align:center;color:#B45309'>" + totais.multiplas.toLocaleString("pt-BR") + "</td><td style='text-align:center'>" + totais.tea.toLocaleString("pt-BR") + "</td><td style='text-align:center'>" + totais.di.toLocaleString("pt-BR") + "</td><td style='text-align:center'>" + totais.tdah.toLocaleString("pt-BR") + "</td><td>Contagem única por matrícula</td></tr></tfoot></table>";
-
       doc.body.innerHTML = corpoHtml;
-
-      setTimeout(function() {
-        janelaPrint.focus();
-        janelaPrint.print();
-      }, 300);
+      setTimeout(function() { janelaPrint.focus(); janelaPrint.print(); }, 300);
     }
 
     function renderizarPainelSurdezConsolidado(surdez) {
-      var total = surdez.totalEstudantes || 0;
-      var comTils = surdez.comTils || 0;
-      var semTils = surdez.semTils || 0;
-      var necessidadeTils = comTils + semTils;
-      var naoPrecisa = surdez.naoPrecisaTils || 0;
-      var usaLibras = surdez.usaLibrasSim || 0;
-      var bilingue = surdez.bilingueSim || 0;
+      var total = surdez.totalEstudantes || 0, comTils = surdez.comTils || 0, semTils = surdez.semTils || 0;
+      var necessidadeTils = comTils + semTils, naoPrecisa = surdez.naoPrecisaTils || 0;
+      var usaLibras = surdez.usaLibrasSim || 0, bilingue = surdez.bilingueSim || 0;
 
       document.getElementById("kpiSurdezTotal").textContent = total.toLocaleString("pt-BR");
       document.getElementById("kpiSurdezEscolas").textContent = "Em " + (surdez.totalUnidades || 0) + " unidades";
-
       document.getElementById("kpiNecessidadeTils").textContent = necessidadeTils.toLocaleString("pt-BR");
       document.getElementById("kpiCoberturaTils").textContent = formatarPct(comTils, necessidadeTils) + " atendidos (" + comTils + "/" + necessidadeTils + ")";
-
       document.getElementById("kpiComTils").textContent = comTils.toLocaleString("pt-BR");
       document.getElementById("kpiQtdInterpretes").textContent = (surdez.totalInterpretesDistintos || 0) + " TILS ativos (" + formatarPct(comTils, total) + ")";
-
       document.getElementById("kpiSemTils").textContent = semTils.toLocaleString("pt-BR");
       document.getElementById("kpiPctSemTils").textContent = formatarPct(semTils, total) + " • Demanda prioritária";
-
       document.getElementById("kpiNaoPrecisaTils").textContent = naoPrecisa.toLocaleString("pt-BR");
       document.getElementById("kpiPctNaoPrecisa").textContent = formatarPct(naoPrecisa, total) + " • Oralizados/não usuários";
-
       document.getElementById("kpiUsaLibras").textContent = usaLibras.toLocaleString("pt-BR");
       document.getElementById("kpiDesenvLibras").textContent = formatarPct(usaLibras, total) + " (+" + (surdez.usaLibrasDesenv || 0) + " em aquisição)";
-
       document.getElementById("kpiBilingue").textContent = bilingue.toLocaleString("pt-BR");
       document.getElementById("kpiPctBilingue").textContent = formatarPct(bilingue, total) + " • Participação ativa";
 
@@ -896,24 +684,15 @@
         var tilsNorm = normalizarTexto(r.temInterprete);
         var bilNorm = normalizarTexto(r.projetoBilingue);
         var libNorm = normalizarTexto(r.utilizaLibras);
-
         return {
-          escola: r.unidade || "",
-          aluno: r.estudante || "",
-          condicao: r.deficiencia || "Surdez / Def. Auditiva",
-          utilizaLibras: r.utilizaLibras || "—",
-          projetoBilingue: r.projetoBilingue || "—",
-          temInterpreteRaw: r.temInterprete || "—",
-          interprete: r.interprete || "",
-          temTils: tilsNorm === "SIM",
-          semTils: tilsNorm === "NAO",
-          naoPrecisaTils: tilsNorm.indexOf("NAO PRECISA") !== -1,
-          ehBilingue: bilNorm === "SIM",
-          usaLibras: libNorm === "SIM" || libNorm.indexOf("DESENVOLVENDO") !== -1,
+          escola: r.unidade || "", aluno: r.estudante || "", condicao: r.deficiencia || "Surdez / Def. Auditiva",
+          utilizaLibras: r.utilizaLibras || "—", projetoBilingue: r.projetoBilingue || "—",
+          temInterpreteRaw: r.temInterprete || "—", interprete: r.interprete || "",
+          temTils: tilsNorm === "SIM", semTils: tilsNorm === "NAO", naoPrecisaTils: tilsNorm.indexOf("NAO PRECISA") !== -1,
+          ehBilingue: bilNorm === "SIM", usaLibras: libNorm === "SIM" || libNorm.indexOf("DESENVOLVENDO") !== -1,
           obs: [r.observacoes, r.terapias].filter(Boolean).join(" • ")
         };
       });
-
       construirResumoEscolasTils();
       renderizarGridPrioridadeTils();
       renderizarTabelaSurdez();
@@ -921,23 +700,16 @@
 
     function construirResumoEscolasTils() {
       var mapa = new Map();
-
       registrosSurdezFormatados.forEach(function(r) {
         var key = normalizarTexto(r.escola);
-        if (!mapa.has(key)) {
-          mapa.set(key, { escola: r.escola, total: 0, comTils: 0, semTils: 0, naoPrecisa: 0, interpretes: new Set() });
-        }
+        if (!mapa.has(key)) mapa.set(key, { escola: r.escola, total: 0, comTils: 0, semTils: 0, naoPrecisa: 0, interpretes: new Set() });
         var item = mapa.get(key);
         item.total++;
         if (r.temTils) item.comTils++;
         else if (r.semTils) item.semTils++;
         else if (r.naoPrecisaTils) item.naoPrecisa++;
-
-        if (r.interprete && r.interprete !== "-") {
-          item.interpretes.add(r.interprete);
-        }
+        if (r.interprete && r.interprete !== "-") item.interpretes.add(r.interprete);
       });
-
       resumoEscolasTils = Array.from(mapa.values())
         .map(function(x) { return { escola: x.escola, total: x.total, comTils: x.comTils, semTils: x.semTils, naoPrecisa: x.naoPrecisa, interpretesLista: Array.from(x.interpretes) }; })
         .sort(function(a, b) { return (b.semTils - a.semTils) || (b.comTils - a.comTils) || a.escola.localeCompare(b.escola, "pt-BR"); });
@@ -945,40 +717,27 @@
 
     function alternarExibicaoEscolasTils() {
       mostrarTodasEscolasTils = !mostrarTodasEscolasTils;
-      document.getElementById("btnToggleEscolasTils").textContent =
-        mostrarTodasEscolasTils ? "Mostrar apenas escolas com déficit" : "Mostrar todas as escolas";
+      document.getElementById("btnToggleEscolasTils").textContent = mostrarTodasEscolasTils ? "Mostrar apenas escolas com déficit" : "Mostrar todas as escolas";
       renderizarGridPrioridadeTils();
     }
 
     function renderizarGridPrioridadeTils() {
       var grid = document.getElementById("gridPrioridadeTils");
-      var lista = mostrarTodasEscolasTils
-        ? resumoEscolasTils
-        : resumoEscolasTils.filter(function(e) { return e.semTils > 0; });
-
+      var lista = mostrarTodasEscolasTils ? resumoEscolasTils : resumoEscolasTils.filter(function(e) { return e.semTils > 0; });
       if (lista.length === 0) {
         grid.innerHTML = "<div class='col-span-full text-xs text-emerald-700 dark:text-emerald-400 font-semibold bg-emerald-50 dark:bg-emerald-950/40 p-3 rounded-xl'>✅ Nenhuma escola com déficit pendente de Intérprete (TILS) no momento.</div>";
         return;
       }
-
       grid.innerHTML = lista.map(function(e) {
         var temDeficit = e.semTils > 0;
         var escolaSegura = e.escola.split("'").join("");
         var statusFiltro = temDeficit ? "SEM_TILS" : "TODOS";
-        var classeCard = temDeficit
-          ? "border-rose-200 dark:border-rose-900/70 bg-rose-50/40 dark:bg-rose-950/25"
-          : "border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/50";
-        var badgeHtml = temDeficit
-          ? "<span class=\"px-2 py-0.5 rounded-md bg-rose-600 text-white text-[10px] font-extrabold shrink-0\">" + e.semTils + " SEM TILS</span>"
-          : "<span class=\"px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-[10px] font-extrabold shrink-0\">COBERTO</span>";
-        var rodapeHtml = e.interpretesLista.length > 0
-          ? "<div class=\"mt-1.5 text-[11px] text-indigo-700 dark:text-indigo-300 font-medium truncate\">🤟 TILS: " + escaparHTML(e.interpretesLista.join(", ")) + "</div>"
-          : "<div class=\"mt-1.5 text-[11px] text-rose-700 dark:text-rose-400 font-medium\">Sem intérprete vinculado</div>";
-
+        var classeCard = temDeficit ? "border-rose-200 dark:border-rose-900/70 bg-rose-50/40 dark:bg-rose-950/25" : "border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/50";
+        var badgeHtml = temDeficit ? "<span class=\"px-2 py-0.5 rounded-md bg-rose-600 text-white text-[10px] font-extrabold shrink-0\">" + e.semTils + " SEM TILS</span>" : "<span class=\"px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-[10px] font-extrabold shrink-0\">COBERTO</span>";
+        var rodapeHtml = e.interpretesLista.length > 0 ? "<div class=\"mt-1.5 text-[11px] text-indigo-700 dark:text-indigo-300 font-medium truncate\">🤟 TILS: " + escaparHTML(e.interpretesLista.join(", ")) + "</div>" : "<div class=\"mt-1.5 text-[11px] text-rose-700 dark:text-rose-400 font-medium\">Sem intérprete vinculado</div>";
         return "<div onclick=\"filtrarSurdezPorEscola('" + escolaSegura + "', '" + statusFiltro + "')\" class=\"rounded-xl p-3.5 border " + classeCard + " hover:shadow-md transition cursor-pointer\">" +
           "<div class=\"flex items-start justify-between gap-2\"><h4 class=\"text-xs font-extrabold text-slate-900 dark:text-white leading-snug\">" + escaparHTML(e.escola) + "</h4>" + badgeHtml + "</div>" +
-          "<div class=\"flex flex-wrap items-center gap-2 mt-2 text-[11px] text-slate-600 dark:text-slate-300\"><span>Total: <strong>" + e.total + "</strong></span><span>•</span><span class=\"text-emerald-700 dark:text-emerald-400\">Com TILS: <strong>" + e.comTils + "</strong></span>" + (e.naoPrecisa > 0 ? "<span>• Não precisa: <strong>" + e.naoPrecisa + "</strong></span>" : "") + "</div>" +
-          rodapeHtml + "</div>";
+          "<div class=\"flex flex-wrap items-center gap-2 mt-2 text-[11px] text-slate-600 dark:text-slate-300\"><span>Total: <strong>" + e.total + "</strong></span><span>•</span><span class=\"text-emerald-700 dark:text-emerald-400\">Com TILS: <strong>" + e.comTils + "</strong></span>" + (e.naoPrecisa > 0 ? "<span>• Não precisa: <strong>" + e.naoPrecisa + "</strong></span>" : "") + "</div>" + rodapeHtml + "</div>";
       }).join("");
     }
 
@@ -1004,15 +763,10 @@
     function renderizarTabelaSurdez() {
       var busca = normalizarTexto(document.getElementById("filtroBuscaSurdez").value);
       var status = document.getElementById("filtroStatusTils").value;
-
-      var temFiltroAtivo = busca !== "" || status !== "TODOS";
-      document.getElementById("btnLimparFiltrosSurdez").classList.toggle("hidden", !temFiltroAtivo);
+      document.getElementById("btnLimparFiltrosSurdez").classList.toggle("hidden", !(busca !== "" || status !== "TODOS"));
 
       var filtrados = registrosSurdezFormatados.filter(function(r) {
-        if (busca) {
-          var alvo = normalizarTexto(r.escola + " " + r.aluno + " " + r.condicao + " " + r.interprete + " " + r.obs);
-          if (alvo.indexOf(busca) === -1) return false;
-        }
+        if (busca && normalizarTexto(r.escola + " " + r.aluno + " " + r.condicao + " " + r.interprete + " " + r.obs).indexOf(busca) === -1) return false;
         if (status === "NECESSIDADE_TILS" && !(r.temTils || r.semTils)) return false;
         if (status === "COM_TILS" && !r.temTils) return false;
         if (status === "SEM_TILS" && !r.semTils) return false;
@@ -1023,9 +777,7 @@
       });
 
       registrosFiltradosAtuaisSurdez = filtrados;
-
-      document.getElementById("contadorSurdez").textContent =
-        "A exibir " + filtrados.length + " de " + registrosSurdezFormatados.length + " estudantes monitorados";
+      document.getElementById("contadorSurdez").textContent = "A exibir " + filtrados.length + " de " + registrosSurdezFormatados.length + " estudantes monitorados";
 
       var tbody = document.getElementById("corpoTabelaSurdez");
       if (filtrados.length === 0) {
@@ -1035,17 +787,11 @@
 
       tbody.innerHTML = filtrados.map(function(r) {
         var badgeTils = "<span class=\"px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold text-[11px]\">" + escaparHTML(r.temInterpreteRaw) + "</span>";
-        if (r.temTils) {
-          badgeTils = "<span class=\"px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 font-extrabold text-[11px]\">✓ SIM</span>";
-        } else if (r.semTils) {
-          badgeTils = "<span class=\"px-2 py-0.5 rounded-md bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 font-extrabold text-[11px]\">⚠️ SEM TILS</span>";
-        } else if (r.naoPrecisaTils) {
-          badgeTils = "<span class=\"px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-semibold text-[11px]\">NÃO PRECISA</span>";
-        }
-
+        if (r.temTils) badgeTils = "<span class=\"px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 font-extrabold text-[11px]\">✓ SIM</span>";
+        else if (r.semTils) badgeTils = "<span class=\"px-2 py-0.5 rounded-md bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 font-extrabold text-[11px]\">⚠️ SEM TILS</span>";
+        else if (r.naoPrecisaTils) badgeTils = "<span class=\"px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-semibold text-[11px]\">NÃO PRECISA</span>";
         var classeLibras = r.usaLibras ? "text-blue-700 dark:text-blue-400" : "text-slate-500 dark:text-slate-400";
         var interpHtml = r.interprete ? escaparHTML(r.interprete) : "<span class=\"text-slate-400 font-normal\">—</span>";
-
         return "<tr class=\"hover:bg-indigo-50/40 dark:hover:bg-slate-800/70 transition\">" +
           "<td class=\"py-2.5 px-3.5 font-bold text-slate-900 dark:text-slate-100\">" + escaparHTML(r.escola) + "</td>" +
           "<td class=\"py-2.5 px-3 font-semibold text-slate-800 dark:text-slate-200\">" + escaparHTML(r.aluno) + "</td>" +
@@ -1054,8 +800,7 @@
           "<td class=\"py-2.5 px-2.5 text-center font-semibold text-slate-700 dark:text-slate-300\">" + escaparHTML(r.projetoBilingue) + "</td>" +
           "<td class=\"py-2.5 px-3 text-center\">" + badgeTils + "</td>" +
           "<td class=\"py-2.5 px-3 font-semibold text-indigo-900 dark:text-indigo-300\">" + interpHtml + "</td>" +
-          "<td class=\"py-2.5 px-3.5 text-[11px] text-slate-500 dark:text-slate-400\">" + escaparHTML(r.obs || "—") + "</td>" +
-          "</tr>";
+          "<td class=\"py-2.5 px-3.5 text-[11px] text-slate-500 dark:text-slate-400\">" + escaparHTML(r.obs || "—") + "</td></tr>";
       }).join("");
     }
 
@@ -1066,11 +811,7 @@
         var texto = String(val === null || val === undefined ? "" : val).split(aspa).join(aspa + aspa);
         return aspa + texto + aspa;
       };
-
-      var conteudo = [cabecalhos.map(escapar).join(";")]
-        .concat(linhas.map(function(linha) { return linha.map(escapar).join(";"); }))
-        .join(quebraLinha);
-
+      var conteudo = [cabecalhos.map(escapar).join(";")].concat(linhas.map(function(linha) { return linha.map(escapar).join(";"); })).join(quebraLinha);
       var blob = new Blob(["\uFEFF" + conteudo], { type: "text/csv;charset=utf-8;" });
       var url = URL.createObjectURL(blob);
       var link = document.createElement("a");
