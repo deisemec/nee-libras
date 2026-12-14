@@ -148,7 +148,6 @@
     <p id="mensagemErro" class="leading-relaxed"></p>
   </div>
 
-  <!-- SEÇÃO 1: PANORAMA GERAL DE ESTUDANTES NEE -->
   <div id="secaoNEE">
     <div id="secaoKpisCondicoesNEE">
       <div class="grid grid-cols-2 lg:grid-cols-5 gap-3.5 mb-5">
@@ -285,7 +284,6 @@
     </div>
   </div>
 
-  <!-- SEÇÃO 2: SURDEZ, DEFICIÊNCIA AUDITIVA & INTÉRPRETES DE LIBRAS (TILS) -->
   <div id="secaoSurdez" class="hidden">
     <div class="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-7 gap-3 mb-5">
       <div onclick="aplicarFiltroRapidoSurdez('TODOS')" class="glass-card rounded-2xl p-3.5 border-t-4 border-t-indigo-600 cursor-pointer hover:shadow-md transition flex flex-col justify-between">
@@ -579,20 +577,20 @@
       var listaCondEl = document.getElementById("listaCondicoes");
 
       if (!condicoes.length) {
-        listaCondEl.innerHTML = '<p class="text-xs text-slate-400">Nenhuma condição registada.</p>';
+        listaCondEl.innerHTML = "<p class='text-xs text-slate-400'>Nenhuma condição registada.</p>";
       } else {
         listaCondEl.innerHTML = condicoes.map(function(c) {
           var largura = Math.max(3, Math.round((c.qtd / maxCond) * 100));
           var pct = formatarPct(c.qtd, total);
           var nomeSeguro = c.nome.replace(/'/g, "\\'");
-          return '<div onclick="filtrarPorTextoCondicao(\'' + nomeSeguro + '\')" title="Clique para filtrar escolas com ' + escaparHTML(c.nome) + '" class="cursor-pointer group">' +
-            '<div class="flex justify-between text-xs font-semibold mb-1">' +
-            '<span class="text-slate-700 dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 truncate pr-2 transition">' + escaparHTML(c.nome) + '</span>' +
-            '<span class="text-slate-900 dark:text-white font-bold shrink-0">' + c.qtd.toLocaleString("pt-BR") + ' <span class="text-slate-400 font-normal">(' + pct + ')</span></span>' +
-            '</div>' +
-            '<div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">' +
-            '<div class="h-full bg-blue-600 group-hover:bg-blue-500 rounded-full transition-all" style="width: ' + largura + '%"></div>' +
-            '</div></div>';
+          return "<div onclick=\"filtrarPorTextoCondicao('" + nomeSeguro + "')\" title=\"Clique para filtrar escolas com " + escaparHTML(c.nome) + "\" class=\"cursor-pointer group\">" +
+            "<div class=\"flex justify-between text-xs font-semibold mb-1\">" +
+            "<span class=\"text-slate-700 dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 truncate pr-2 transition\">" + escaparHTML(c.nome) + "</span>" +
+            "<span class=\"text-slate-900 dark:text-white font-bold shrink-0\">" + c.qtd.toLocaleString("pt-BR") + " <span class=\"text-slate-400 font-normal\">(" + pct + ")</span></span>" +
+            "</div>" +
+            "<div class=\"w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden\">" +
+            "<div class=\"h-full bg-blue-600 group-hover:bg-blue-500 rounded-full transition-all\" style=\"width: " + largura + "%\"></div>" +
+            "</div></div>";
         }).join("");
       }
 
@@ -608,10 +606,10 @@
         else if (norm.indexOf("INTEGRAL") !== -1) filtroVal = "INTEGRAL";
         else if (norm.indexOf("NOITE") !== -1) filtroVal = "NOITE";
 
-        return '<div onclick="aplicarFiltroRapidoNEE({ turno: \'' + filtroVal + '\' })" class="flex items-center justify-between text-xs bg-slate-50 dark:bg-slate-800/80 hover:bg-blue-50 dark:hover:bg-slate-700 px-3 py-2 rounded-lg cursor-pointer transition">' +
-          '<span class="font-semibold text-slate-700 dark:text-slate-200">' + escaparHTML(nome) + '</span>' +
-          '<span class="font-extrabold text-slate-900 dark:text-white">' + qtd.toLocaleString("pt-BR") + ' <span class="text-slate-400 font-medium">(' + pct + ')</span></span>' +
-          '</div>';
+        return "<div onclick=\"aplicarFiltroRapidoNEE({ turno: '" + filtroVal + "' })\" class=\"flex items-center justify-between text-xs bg-slate-50 dark:bg-slate-800/80 hover:bg-blue-50 dark:hover:bg-slate-700 px-3 py-2 rounded-lg cursor-pointer transition\">" +
+          "<span class=\"font-semibold text-slate-700 dark:text-slate-200\">" + escaparHTML(nome) + "</span>" +
+          "<span class=\"font-extrabold text-slate-900 dark:text-white\">" + qtd.toLocaleString("pt-BR") + " <span class=\"text-slate-400 font-medium\">(" + pct + ")</span></span>" +
+          "</div>";
       }).join("");
 
       var etapas = Object.entries(nee.porEtapa || {}).filter(function(item) { return item[1] > 0; });
@@ -619,10 +617,10 @@
         var nome = item[0];
         var qtd = item[1];
         var pct = formatarPct(qtd, total);
-        return '<div class="flex items-center justify-between text-xs bg-slate-50 dark:bg-slate-800/80 px-3 py-2 rounded-lg">' +
-          '<span class="font-semibold text-slate-700 dark:text-slate-200">' + escaparHTML(nome) + '</span>' +
-          '<span class="font-extrabold text-slate-900 dark:text-white">' + qtd.toLocaleString("pt-BR") + ' <span class="text-slate-400 font-medium">(' + pct + ')</span></span>' +
-          '</div>';
+        return "<div class=\"flex items-center justify-between text-xs bg-slate-50 dark:bg-slate-800/80 px-3 py-2 rounded-lg\">" +
+          "<span class=\"font-semibold text-slate-700 dark:text-slate-200\">" + escaparHTML(nome) + "</span>" +
+          "<span class=\"font-extrabold text-slate-900 dark:text-white\">" + qtd.toLocaleString("pt-BR") + " <span class=\"text-slate-400 font-medium\">(" + pct + ")</span></span>" +
+          "</div>";
       }).join("");
 
       unidadesConsolidadasNEE = (nee.unidades || []).map(function(u) {
@@ -751,7 +749,7 @@
       var tfoot = document.getElementById("rodapeTabelaNEE");
 
       if (filtradas.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="11" class="py-8 text-center text-slate-400">Nenhuma unidade encontrada para os filtros selecionados.</td></tr>';
+        tbody.innerHTML = "<tr><td colspan='11' class='py-8 text-center text-slate-400'>Nenhuma unidade encontrada para os filtros selecionados.</td></tr>";
         tfoot.innerHTML = "";
         return;
       }
@@ -759,42 +757,42 @@
       tbody.innerHTML = filtradas.map(function(u) {
         var badges = u.detalheCondicoes
           ? u.detalheCondicoes.split(" | ").map(function(item) {
-              return '<span class="inline-block px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px] font-medium mr-1 mb-1">' + escaparHTML(item) + '</span>';
+              return "<span class=\"inline-block px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px] font-medium mr-1 mb-1\">" + escaparHTML(item) + "</span>";
             }).join("")
-          : '<span class="text-slate-400">—</span>';
+          : "<span class=\"text-slate-400\">—</span>";
 
         var corTipo = u.tipo === "CMEI"
           ? "bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300"
           : "bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300";
 
-        return '<tr class="hover:bg-blue-50/40 dark:hover:bg-slate-800/70 transition">' +
-          '<td class="py-2.5 px-3.5 font-bold text-slate-900 dark:text-slate-100">' + escaparHTML(u.escola) + '</td>' +
-          '<td class="py-2.5 px-2 text-center"><span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold ' + corTipo + '">' + escaparHTML(u.tipo) + '</span></td>' +
-          '<td class="py-2.5 px-2.5 text-center font-extrabold text-blue-900 dark:text-blue-300 bg-blue-50/40 dark:bg-blue-950/30">' + u.unicos + '</td>' +
-          '<td class="py-2.5 px-2 text-center text-slate-600 dark:text-slate-300">' + (u.manha || "-") + '</td>' +
-          '<td class="py-2.5 px-2 text-center text-slate-600 dark:text-slate-300">' + (u.tarde || "-") + '</td>' +
-          '<td class="py-2.5 px-2 text-center text-slate-600 dark:text-slate-300">' + (u.integral || "-") + '</td>' +
-          '<td class="py-2.5 px-2 text-center font-semibold text-amber-700 dark:text-amber-400">' + (u.multiplas || "-") + '</td>' +
-          '<td class="py-2.5 px-2 text-center font-semibold text-slate-800 dark:text-slate-200">' + (u.tea || "-") + '</td>' +
-          '<td class="py-2.5 px-2 text-center font-semibold text-slate-800 dark:text-slate-200">' + (u.di || "-") + '</td>' +
-          '<td class="py-2.5 px-2 text-center font-semibold text-slate-800 dark:text-slate-200">' + (u.tdah || "-") + '</td>' +
-          '<td class="py-2.5 px-3.5">' + badges + '</td>' +
-          '</tr>';
+        return "<tr class=\"hover:bg-blue-50/40 dark:hover:bg-slate-800/70 transition\">" +
+          "<td class=\"py-2.5 px-3.5 font-bold text-slate-900 dark:text-slate-100\">" + escaparHTML(u.escola) + "</td>" +
+          "<td class=\"py-2.5 px-2 text-center\"><span class=\"px-2 py-0.5 rounded-md text-[10px] font-extrabold " + corTipo + "\">" + escaparHTML(u.tipo) + "</span></td>" +
+          "<td class=\"py-2.5 px-2.5 text-center font-extrabold text-blue-900 dark:text-blue-300 bg-blue-50/40 dark:bg-blue-950/30\">" + u.unicos + "</td>" +
+          "<td class=\"py-2.5 px-2 text-center text-slate-600 dark:text-slate-300\">" + (u.manha || "-") + "</td>" +
+          "<td class=\"py-2.5 px-2 text-center text-slate-600 dark:text-slate-300\">" + (u.tarde || "-") + "</td>" +
+          "<td class=\"py-2.5 px-2 text-center text-slate-600 dark:text-slate-300\">" + (u.integral || "-") + "</td>" +
+          "<td class=\"py-2.5 px-2 text-center font-semibold text-amber-700 dark:text-amber-400\">" + (u.multiplas || "-") + "</td>" +
+          "<td class=\"py-2.5 px-2 text-center font-semibold text-slate-800 dark:text-slate-200\">" + (u.tea || "-") + "</td>" +
+          "<td class=\"py-2.5 px-2 text-center font-semibold text-slate-800 dark:text-slate-200\">" + (u.di || "-") + "</td>" +
+          "<td class=\"py-2.5 px-2 text-center font-semibold text-slate-800 dark:text-slate-200\">" + (u.tdah || "-") + "</td>" +
+          "<td class=\"py-2.5 px-3.5\">" + badges + "</td>" +
+          "</tr>";
       }).join("");
 
-      tfoot.innerHTML = '<tr>' +
-        '<td class="py-2.5 px-3.5 uppercase text-[11px]">Total do Recorte (' + filtradas.length + ' unidades)</td>' +
-        '<td class="py-2.5 px-2 text-center">—</td>' +
-        '<td class="py-2.5 px-2.5 text-center text-blue-700 dark:text-blue-300">' + totais.unicos.toLocaleString("pt-BR") + '</td>' +
-        '<td class="py-2.5 px-2 text-center">' + totais.manha.toLocaleString("pt-BR") + '</td>' +
-        '<td class="py-2.5 px-2 text-center">' + totais.tarde.toLocaleString("pt-BR") + '</td>' +
-        '<td class="py-2.5 px-2 text-center">' + totais.integral.toLocaleString("pt-BR") + '</td>' +
-        '<td class="py-2.5 px-2 text-center text-amber-700 dark:text-amber-400">' + totais.multiplas.toLocaleString("pt-BR") + '</td>' +
-        '<td class="py-2.5 px-2 text-center">' + totais.tea.toLocaleString("pt-BR") + '</td>' +
-        '<td class="py-2.5 px-2 text-center">' + totais.di.toLocaleString("pt-BR") + '</td>' +
-        '<td class="py-2.5 px-2 text-center">' + totais.tdah.toLocaleString("pt-BR") + '</td>' +
-        '<td class="py-2.5 px-3.5 text-[11px] font-medium text-slate-500 dark:text-slate-400">Contagem única por matrícula</td>' +
-        '</tr>';
+      tfoot.innerHTML = "<tr>" +
+        "<td class=\"py-2.5 px-3.5 uppercase text-[11px]\">Total do Recorte (" + filtradas.length + " unidades)</td>" +
+        "<td class=\"py-2.5 px-2 text-center\">—</td>" +
+        "<td class=\"py-2.5 px-2.5 text-center text-blue-700 dark:text-blue-300\">" + totais.unicos.toLocaleString("pt-BR") + "</td>" +
+        "<td class=\"py-2.5 px-2 text-center\">" + totais.manha.toLocaleString("pt-BR") + "</td>" +
+        "<td class=\"py-2.5 px-2 text-center\">" + totais.tarde.toLocaleString("pt-BR") + "</td>" +
+        "<td class=\"py-2.5 px-2 text-center\">" + totais.integral.toLocaleString("pt-BR") + "</td>" +
+        "<td class=\"py-2.5 px-2 text-center text-amber-700 dark:text-amber-400\">" + totais.multiplas.toLocaleString("pt-BR") + "</td>" +
+        "<td class=\"py-2.5 px-2 text-center\">" + totais.tea.toLocaleString("pt-BR") + "</td>" +
+        "<td class=\"py-2.5 px-2 text-center\">" + totais.di.toLocaleString("pt-BR") + "</td>" +
+        "<td class=\"py-2.5 px-2 text-center\">" + totais.tdah.toLocaleString("pt-BR") + "</td>" +
+        "<td class=\"py-2.5 px-3.5 text-[11px] font-medium text-slate-500 dark:text-slate-400\">Contagem única por matrícula</td>" +
+        "</tr>";
     }
 
     function obterDescricaoFiltrosNEE() {
@@ -804,7 +802,7 @@
       var turnoEl = document.getElementById("filtroTurnoNEE");
       var condicaoEl = document.getElementById("filtroCondicaoNEE");
 
-      if (busca) partes.push('Busca: "' + busca + '"');
+      if (busca) partes.push("Busca: \"" + busca + "\"");
       if (tipoEl.value !== "TODOS") partes.push("Unidade: " + tipoEl.options[tipoEl.selectedIndex].text);
       if (turnoEl.value !== "TODOS") partes.push(turnoEl.options[turnoEl.selectedIndex].text);
       if (condicaoEl.value !== "TODAS") partes.push("Condição: " + condicaoEl.options[condicaoEl.selectedIndex].text);
@@ -839,22 +837,24 @@
       }
 
       var doc = janelaPrint.document;
-      doc.open();
-      doc.write("<!DOCTYPE html><html lang='pt-BR'><head><meta charset='UTF-8'><title>Relatório NEE — DEI SEMEC</title>");
-      doc.write("<style>@page{size:A4 landscape;margin:12mm}*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;color:#0F172A;font-size:11px}.topo{display:flex;justify-content:space-between;border-bottom:2px solid #091536;padding-bottom:10px;margin-bottom:10px}.orgao{font-size:10px;font-weight:700;text-transform:uppercase;color:#1D4ED8}.titulo{font-size:17px;font-weight:800;color:#091536;margin:3px 0}.subtitulo{font-size:11px;color:#475569}.meta{text-align:right;font-size:10px;color:#475569;line-height:1.5}.filtro-box{background:#F1F5F9;border:1px solid #CBD5E1;border-radius:6px;padding:7px 10px;margin-bottom:10px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #CBD5E1;padding:5px 6px}thead th{background:#091536;color:#FFF;font-size:10px;text-transform:uppercase;-webkit-print-color-adjust:exact;print-color-adjust:exact}tbody tr:nth-child(even){background:#F8FAFC}tfoot td{background:#E2E8F0;font-weight:800;border-top:2px solid #091536;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style>");
-      doc.write("</head><body>");
-      doc.write("<div class='topo'><div><div class='orgao'>Secretaria Municipal de Educação de Teresina (SEMEC) • Divisão de Educação Inclusiva (DEI)</div><div class='titulo'>Quantitativo de Estudantes Únicos NEE por Escola / CMEI</div><div class='subtitulo'>Base: Censo Interno GED (Contagem única por matrícula, sem duplicar comorbidades)</div></div>");
-      doc.write("<div class='meta'><div><strong>Emitido em:</strong> " + new Date().toLocaleString("pt-BR") + "</div><div><strong>Unidades no recorte:</strong> " + unidadesFiltradasAtuaisNEE.length + " de " + unidadesConsolidadasNEE.length + "</div><div><strong>Total de Estudantes Únicos:</strong> " + totais.unicos.toLocaleString("pt-BR") + "</div></div></div>");
-      doc.write("<div class='filtro-box'><strong>Filtro aplicado:</strong> " + escaparHTML(obterDescricaoFiltrosNEE()) + "</div>");
-      doc.write("<table><thead><tr><th>#</th><th>Unidade Escolar / CMEI</th><th>Tipo</th><th>Únicos NEE</th><th>Manhã</th><th>Tarde</th><th>Integral</th><th>Múltip.</th><th>TEA</th><th>DI</th><th>TDAH</th><th>Detalhamento por Condição</th></tr></thead><tbody>");
+      doc.title = "Relatório NEE — DEI SEMEC";
+
+      var styleEl = doc.createElement("style");
+      styleEl.textContent = "@page{size:A4 landscape;margin:12mm}*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;color:#0F172A;font-size:11px}.topo{display:flex;justify-content:space-between;border-bottom:2px solid #091536;padding-bottom:10px;margin-bottom:10px}.orgao{font-size:10px;font-weight:700;text-transform:uppercase;color:#1D4ED8}.titulo{font-size:17px;font-weight:800;color:#091536;margin:3px 0}.subtitulo{font-size:11px;color:#475569}.meta{text-align:right;font-size:10px;color:#475569;line-height:1.5}.filtro-box{background:#F1F5F9;border:1px solid #CBD5E1;border-radius:6px;padding:7px 10px;margin-bottom:10px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #CBD5E1;padding:5px 6px}thead th{background:#091536;color:#FFF;font-size:10px;text-transform:uppercase;-webkit-print-color-adjust:exact;print-color-adjust:exact}tbody tr:nth-child(even){background:#F8FAFC}tfoot td{background:#E2E8F0;font-weight:800;border-top:2px solid #091536;-webkit-print-color-adjust:exact;print-color-adjust:exact}";
+      doc.head.appendChild(styleEl);
+
+      var corpoHtml = "<div class='topo'><div><div class='orgao'>Secretaria Municipal de Educação de Teresina (SEMEC) • Divisão de Educação Inclusiva (DEI)</div><div class='titulo'>Quantitativo de Estudantes Únicos NEE por Escola / CMEI</div><div class='subtitulo'>Base: Censo Interno GED (Contagem única por matrícula, sem duplicar comorbidades)</div></div>" +
+        "<div class='meta'><div><strong>Emitido em:</strong> " + new Date().toLocaleString("pt-BR") + "</div><div><strong>Unidades no recorte:</strong> " + unidadesFiltradasAtuaisNEE.length + " de " + unidadesConsolidadasNEE.length + "</div><div><strong>Total de Estudantes Únicos:</strong> " + totais.unicos.toLocaleString("pt-BR") + "</div></div></div>" +
+        "<div class='filtro-box'><strong>Filtro aplicado:</strong> " + escaparHTML(obterDescricaoFiltrosNEE()) + "</div>" +
+        "<table><thead><tr><th>#</th><th>Unidade Escolar / CMEI</th><th>Tipo</th><th>Únicos NEE</th><th>Manhã</th><th>Tarde</th><th>Integral</th><th>Múltip.</th><th>TEA</th><th>DI</th><th>TDAH</th><th>Detalhamento por Condição</th></tr></thead><tbody>";
 
       unidadesFiltradasAtuaisNEE.forEach(function(u, idx) {
-        doc.write("<tr><td style='text-align:center'>" + (idx + 1) + "</td><td style='font-weight:700'>" + escaparHTML(u.escola) + "</td><td style='text-align:center'>" + escaparHTML(u.tipo) + "</td><td style='text-align:center;font-weight:800;background:#EFF6FF;color:#1E3A8A'>" + u.unicos + "</td><td style='text-align:center'>" + (u.manha || "-") + "</td><td style='text-align:center'>" + (u.tarde || "-") + "</td><td style='text-align:center'>" + (u.integral || "-") + "</td><td style='text-align:center;color:#B45309;font-weight:600'>" + (u.multiplas || "-") + "</td><td style='text-align:center'>" + (u.tea || "-") + "</td><td style='text-align:center'>" + (u.di || "-") + "</td><td style='text-align:center'>" + (u.tdah || "-") + "</td><td style='font-size:10px'>" + escaparHTML(u.detalheCondicoes || "—") + "</td></tr>");
+        corpoHtml += "<tr><td style='text-align:center'>" + (idx + 1) + "</td><td style='font-weight:700'>" + escaparHTML(u.escola) + "</td><td style='text-align:center'>" + escaparHTML(u.tipo) + "</td><td style='text-align:center;font-weight:800;background:#EFF6FF;color:#1E3A8A'>" + u.unicos + "</td><td style='text-align:center'>" + (u.manha || "-") + "</td><td style='text-align:center'>" + (u.tarde || "-") + "</td><td style='text-align:center'>" + (u.integral || "-") + "</td><td style='text-align:center;color:#B45309;font-weight:600'>" + (u.multiplas || "-") + "</td><td style='text-align:center'>" + (u.tea || "-") + "</td><td style='text-align:center'>" + (u.di || "-") + "</td><td style='text-align:center'>" + (u.tdah || "-") + "</td><td style='font-size:10px'>" + escaparHTML(u.detalheCondicoes || "—") + "</td></tr>";
       });
 
-      doc.write("</tbody><tfoot><tr><td colspan='3'>TOTAL DO RECORTE (" + unidadesFiltradasAtuaisNEE.length + " UNIDADES)</td><td style='text-align:center;color:#1E3A8A'>" + totais.unicos.toLocaleString("pt-BR") + "</td><td style='text-align:center'>" + totais.manha.toLocaleString("pt-BR") + "</td><td style='text-align:center'>" + totais.tarde.toLocaleString("pt-BR") + "</td><td style='text-align:center'>" + totais.integral.toLocaleString("pt-BR") + "</td><td style='text-align:center;color:#B45309'>" + totais.multiplas.toLocaleString("pt-BR") + "</td><td style='text-align:center'>" + totais.tea.toLocaleString("pt-BR") + "</td><td style='text-align:center'>" + totais.di.toLocaleString("pt-BR") + "</td><td style='text-align:center'>" + totais.tdah.toLocaleString("pt-BR") + "</td><td>Contagem única por matrícula</td></tr></tfoot></table>");
-      doc.write("</body></html>");
-      doc.close();
+      corpoHtml += "</tbody><tfoot><tr><td colspan='3'>TOTAL DO RECORTE (" + unidadesFiltradasAtuaisNEE.length + " UNIDADES)</td><td style='text-align:center;color:#1E3A8A'>" + totais.unicos.toLocaleString("pt-BR") + "</td><td style='text-align:center'>" + totais.manha.toLocaleString("pt-BR") + "</td><td style='text-align:center'>" + totais.tarde.toLocaleString("pt-BR") + "</td><td style='text-align:center'>" + totais.integral.toLocaleString("pt-BR") + "</td><td style='text-align:center;color:#B45309'>" + totais.multiplas.toLocaleString("pt-BR") + "</td><td style='text-align:center'>" + totais.tea.toLocaleString("pt-BR") + "</td><td style='text-align:center'>" + totais.di.toLocaleString("pt-BR") + "</td><td style='text-align:center'>" + totais.tdah.toLocaleString("pt-BR") + "</td><td>Contagem única por matrícula</td></tr></tfoot></table>";
+
+      doc.body.innerHTML = corpoHtml;
 
       setTimeout(function() {
         janelaPrint.focus();
@@ -957,7 +957,7 @@
         : resumoEscolasTils.filter(function(e) { return e.semTils > 0; });
 
       if (lista.length === 0) {
-        grid.innerHTML = '<div class="col-span-full text-xs text-emerald-700 dark:text-emerald-400 font-semibold bg-emerald-50 dark:bg-emerald-950/40 p-3 rounded-xl">✅ Nenhuma escola com déficit pendente de Intérprete (TILS) no momento.</div>';
+        grid.innerHTML = "<div class='col-span-full text-xs text-emerald-700 dark:text-emerald-400 font-semibold bg-emerald-50 dark:bg-emerald-950/40 p-3 rounded-xl'>✅ Nenhuma escola com déficit pendente de Intérprete (TILS) no momento.</div>";
         return;
       }
 
@@ -969,16 +969,16 @@
           ? "border-rose-200 dark:border-rose-900/70 bg-rose-50/40 dark:bg-rose-950/25"
           : "border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/50";
         var badgeHtml = temDeficit
-          ? '<span class="px-2 py-0.5 rounded-md bg-rose-600 text-white text-[10px] font-extrabold shrink-0">' + e.semTils + ' SEM TILS</span>'
-          : '<span class="px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-[10px] font-extrabold shrink-0">COBERTO</span>';
+          ? "<span class=\"px-2 py-0.5 rounded-md bg-rose-600 text-white text-[10px] font-extrabold shrink-0\">" + e.semTils + " SEM TILS</span>"
+          : "<span class=\"px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-[10px] font-extrabold shrink-0\">COBERTO</span>";
         var rodapeHtml = e.interpretesLista.length > 0
-          ? '<div class="mt-1.5 text-[11px] text-indigo-700 dark:text-indigo-300 font-medium truncate">🤟 TILS: ' + escaparHTML(e.interpretesLista.join(", ")) + '</div>'
-          : '<div class="mt-1.5 text-[11px] text-rose-700 dark:text-rose-400 font-medium">Sem intérprete vinculado</div>';
+          ? "<div class=\"mt-1.5 text-[11px] text-indigo-700 dark:text-indigo-300 font-medium truncate\">🤟 TILS: " + escaparHTML(e.interpretesLista.join(", ")) + "</div>"
+          : "<div class=\"mt-1.5 text-[11px] text-rose-700 dark:text-rose-400 font-medium\">Sem intérprete vinculado</div>";
 
-        return '<div onclick="filtrarSurdezPorEscola(\'' + escolaSegura + '\', \'' + statusFiltro + '\')" class="rounded-xl p-3.5 border ' + classeCard + ' hover:shadow-md transition cursor-pointer">' +
-          '<div class="flex items-start justify-between gap-2"><h4 class="text-xs font-extrabold text-slate-900 dark:text-white leading-snug">' + escaparHTML(e.escola) + '</h4>' + badgeHtml + '</div>' +
-          '<div class="flex flex-wrap items-center gap-2 mt-2 text-[11px] text-slate-600 dark:text-slate-300"><span>Total: <strong>' + e.total + '</strong></span><span>•</span><span class="text-emerald-700 dark:text-emerald-400">Com TILS: <strong>' + e.comTils + '</strong></span>' + (e.naoPrecisa > 0 ? '<span>• Não precisa: <strong>' + e.naoPrecisa + '</strong></span>' : '') + '</div>' +
-          rodapeHtml + '</div>';
+        return "<div onclick=\"filtrarSurdezPorEscola('" + escolaSegura + "', '" + statusFiltro + "')\" class=\"rounded-xl p-3.5 border " + classeCard + " hover:shadow-md transition cursor-pointer\">" +
+          "<div class=\"flex items-start justify-between gap-2\"><h4 class=\"text-xs font-extrabold text-slate-900 dark:text-white leading-snug\">" + escaparHTML(e.escola) + "</h4>" + badgeHtml + "</div>" +
+          "<div class=\"flex flex-wrap items-center gap-2 mt-2 text-[11px] text-slate-600 dark:text-slate-300\"><span>Total: <strong>" + e.total + "</strong></span><span>•</span><span class=\"text-emerald-700 dark:text-emerald-400\">Com TILS: <strong>" + e.comTils + "</strong></span>" + (e.naoPrecisa > 0 ? "<span>• Não precisa: <strong>" + e.naoPrecisa + "</strong></span>" : "") + "</div>" +
+          rodapeHtml + "</div>";
       }).join("");
     }
 
@@ -1029,33 +1029,33 @@
 
       var tbody = document.getElementById("corpoTabelaSurdez");
       if (filtrados.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="8" class="py-8 text-center text-slate-400">Nenhum registo encontrado para os filtros atuais.</td></tr>';
+        tbody.innerHTML = "<tr><td colspan='8' class='py-8 text-center text-slate-400'>Nenhum registo encontrado para os filtros atuais.</td></tr>";
         return;
       }
 
       tbody.innerHTML = filtrados.map(function(r) {
-        var badgeTils = '<span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold text-[11px]">' + escaparHTML(r.temInterpreteRaw) + '</span>';
+        var badgeTils = "<span class=\"px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold text-[11px]\">" + escaparHTML(r.temInterpreteRaw) + "</span>";
         if (r.temTils) {
-          badgeTils = '<span class="px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 font-extrabold text-[11px]">✓ SIM</span>';
+          badgeTils = "<span class=\"px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 font-extrabold text-[11px]\">✓ SIM</span>";
         } else if (r.semTils) {
-          badgeTils = '<span class="px-2 py-0.5 rounded-md bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 font-extrabold text-[11px]">⚠️ SEM TILS</span>';
+          badgeTils = "<span class=\"px-2 py-0.5 rounded-md bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 font-extrabold text-[11px]\">⚠️ SEM TILS</span>";
         } else if (r.naoPrecisaTils) {
-          badgeTils = '<span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-semibold text-[11px]">NÃO PRECISA</span>';
+          badgeTils = "<span class=\"px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-semibold text-[11px]\">NÃO PRECISA</span>";
         }
 
         var classeLibras = r.usaLibras ? "text-blue-700 dark:text-blue-400" : "text-slate-500 dark:text-slate-400";
-        var interpHtml = r.interprete ? escaparHTML(r.interprete) : '<span class="text-slate-400 font-normal">—</span>';
+        var interpHtml = r.interprete ? escaparHTML(r.interprete) : "<span class=\"text-slate-400 font-normal\">—</span>";
 
-        return '<tr class="hover:bg-indigo-50/40 dark:hover:bg-slate-800/70 transition">' +
-          '<td class="py-2.5 px-3.5 font-bold text-slate-900 dark:text-slate-100">' + escaparHTML(r.escola) + '</td>' +
-          '<td class="py-2.5 px-3 font-semibold text-slate-800 dark:text-slate-200">' + escaparHTML(r.aluno) + '</td>' +
-          '<td class="py-2.5 px-2.5 text-[11px] text-slate-600 dark:text-slate-300">' + escaparHTML(r.condicao) + '</td>' +
-          '<td class="py-2.5 px-2.5 text-center font-bold ' + classeLibras + '">' + escaparHTML(r.utilizaLibras) + '</td>' +
-          '<td class="py-2.5 px-2.5 text-center font-semibold text-slate-700 dark:text-slate-300">' + escaparHTML(r.projetoBilingue) + '</td>' +
-          '<td class="py-2.5 px-3 text-center">' + badgeTils + '</td>' +
-          '<td class="py-2.5 px-3 font-semibold text-indigo-900 dark:text-indigo-300">' + interpHtml + '</td>' +
-          '<td class="py-2.5 px-3.5 text-[11px] text-slate-500 dark:text-slate-400">' + escaparHTML(r.obs || "—") + '</td>' +
-          '</tr>';
+        return "<tr class=\"hover:bg-indigo-50/40 dark:hover:bg-slate-800/70 transition\">" +
+          "<td class=\"py-2.5 px-3.5 font-bold text-slate-900 dark:text-slate-100\">" + escaparHTML(r.escola) + "</td>" +
+          "<td class=\"py-2.5 px-3 font-semibold text-slate-800 dark:text-slate-200\">" + escaparHTML(r.aluno) + "</td>" +
+          "<td class=\"py-2.5 px-2.5 text-[11px] text-slate-600 dark:text-slate-300\">" + escaparHTML(r.condicao) + "</td>" +
+          "<td class=\"py-2.5 px-2.5 text-center font-bold " + classeLibras + "\">" + escaparHTML(r.utilizaLibras) + "</td>" +
+          "<td class=\"py-2.5 px-2.5 text-center font-semibold text-slate-700 dark:text-slate-300\">" + escaparHTML(r.projetoBilingue) + "</td>" +
+          "<td class=\"py-2.5 px-3 text-center\">" + badgeTils + "</td>" +
+          "<td class=\"py-2.5 px-3 font-semibold text-indigo-900 dark:text-indigo-300\">" + interpHtml + "</td>" +
+          "<td class=\"py-2.5 px-3.5 text-[11px] text-slate-500 dark:text-slate-400\">" + escaparHTML(r.obs || "—") + "</td>" +
+          "</tr>";
       }).join("");
     }
 
