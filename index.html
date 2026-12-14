@@ -383,10 +383,13 @@
     }
 
     function escaparHTML(str) {
-      return String(str === null || str === undefined ? "" : str)
-        .replace(/&/g, "&").replace(/</g, "<").replace(/>/g, ">").replace(/"/g, """);
+      var s = String(str === null || str === undefined ? "" : str);
+      return s
+        .split(String.fromCharCode(38)).join("&amp;")
+        .split(String.fromCharCode(60)).join("&lt;")
+        .split(String.fromCharCode(62)).join("&gt;")
+        .split(String.fromCharCode(34)).join("&quot;");
     }
-
     function carregarDados(forcar) {
       var alertaErro = document.getElementById("alertaErro");
       alertaErro.classList.add("hidden");
